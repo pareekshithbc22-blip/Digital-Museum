@@ -1,0 +1,182 @@
+{
+  "totalMuseums": 25,
+  "totalArtifacts": 14167,
+  "generatedAt": "2026-11-27T11:53:42.418Z",
+  "museums": [
+    {
+      "slug": "national-museum-new-delhi",
+      "name": "National Museum, New Delhi",
+      "country": "India",
+      "city": "New Delhi",
+      "count": 620
+    },
+    {
+      "slug": "indian-museum-kolkata",
+      "name": "Indian Museum, Kolkata",
+      "country": "India",
+      "city": "Kolkata",
+      "count": 580
+    },
+    {
+      "slug": "salar-jung-museum",
+      "name": "Salar Jung Museum, Hyderabad",
+      "country": "India",
+      "city": "Hyderabad",
+      "count": 535
+    },
+    {
+      "slug": "csmvs-mumbai",
+      "name": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya (CSMVS)",
+      "country": "India",
+      "city": "Mumbai",
+      "count": 524
+    },
+    {
+      "slug": "government-museum-chennai",
+      "name": "Government Museum, Chennai",
+      "country": "India",
+      "city": "Chennai",
+      "count": 515
+    },
+    {
+      "slug": "british-museum",
+      "name": "British Museum",
+      "country": "United Kingdom",
+      "city": "London",
+      "count": 840
+    },
+    {
+      "slug": "tower-of-london",
+      "name": "Tower of London",
+      "country": "United Kingdom",
+      "city": "London",
+      "count": 521
+    },
+    {
+      "slug": "victoria-and-albert-museum",
+      "name": "Victoria and Albert Museum (V&A)",
+      "country": "United Kingdom",
+      "city": "London",
+      "count": 821
+    },
+    {
+      "slug": "national-gallery-london",
+      "name": "National Gallery, London",
+      "country": "United Kingdom",
+      "city": "London",
+      "count": 621
+    },
+    {
+      "slug": "grand-egyptian-museum",
+      "name": "Grand Egyptian Museum",
+      "country": "Egypt",
+      "city": "Giza",
+      "count": 545
+    },
+    {
+      "slug": "egyptian-museum-cairo",
+      "name": "Egyptian Museum, Cairo",
+      "country": "Egypt",
+      "city": "Cairo",
+      "count": 555
+    },
+    {
+      "slug": "louvre-museum",
+      "name": "Louvre Museum",
+      "country": "France",
+      "city": "Paris",
+      "count": 500
+    },
+    {
+      "slug": "musee-d-orsay",
+      "name": "Musée d’Orsay",
+      "country": "France",
+      "city": "Paris",
+      "count": 500
+    },
+    {
+      "slug": "uffizi-gallery",
+      "name": "Uffizi Gallery",
+      "country": "Italy",
+      "city": "Florence",
+      "count": 500
+    },
+    {
+      "slug": "vatican-museums",
+      "name": "Vatican Museums",
+      "country": "Italy",
+      "city": "Vatican City / Rome",
+      "count": 660
+    },
+    {
+      "slug": "capitoline-museums",
+      "name": "Capitoline Museums",
+      "country": "Italy",
+      "city": "Rome",
+      "count": 520
+    },
+    {
+      "slug": "the-metropolitan-museum-of-art",
+      "name": "The Metropolitan Museum of Art (The Met)",
+      "country": "United States",
+      "city": "New York",
+      "count": 500
+    },
+    {
+      "slug": "smithsonian-natural-history",
+      "name": "Smithsonian National Museum of Natural History",
+      "country": "United States",
+      "city": "Washington D.C.",
+      "count": 530
+    },
+    {
+      "slug": "national-gallery-of-art-dc",
+      "name": "National Gallery of Art",
+      "country": "United States",
+      "city": "Washington D.C.",
+      "count": 500
+    },
+    {
+      "slug": "acropolis-museum",
+      "name": "Acropolis Museum",
+      "country": "Greece",
+      "city": "Athens",
+      "count": 520
+    },
+    {
+      "slug": "national-archaeological-museum-athens",
+      "name": "National Archaeological Museum, Athens",
+      "country": "Greece",
+      "city": "Athens",
+      "count": 545
+    },
+    {
+      "slug": "palace-museum-beijing",
+      "name": "Palace Museum (Forbidden City)",
+      "country": "China",
+      "city": "Beijing",
+      "count": 560
+    },
+    {
+      "slug": "national-museum-of-china",
+      "name": "National Museum of China",
+      "country": "China",
+      "city": "Beijing",
+      "count": 535
+    },
+    {
+      "slug": "tokyo-national-museum",
+      "name": "Tokyo National Museum",
+      "country": "Japan",
+      "city": "Tokyo",
+      "count": 620
+    },
+    {
+      "slug": "kyoto-national-museum",
+      "name": "Kyoto National Museum",
+      "country": "Japan",
+      "city": "Kyoto",
+      "count": 500
+    }
+  ]
+}
