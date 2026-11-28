@@ -100,12 +100,12 @@ export const ArtifactPage: React.FC = () => {
 
   return (
     <div className="min-h-screen text-ivory pb-28">
-      {/* 1. Header Bar: ← Back to [Museum Name] Link */}
-      <div className="border-b border-gold/15 bg-obsidian-950/80 backdrop-blur-md sticky top-20 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+      {/* 1. Header Bar: Non-Sticky Natural Scrolling Back Bar (Never overlaps story text) */}
+      <div className="border-b border-gold/15 bg-obsidian-950/80 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <Link
             to={`/museum/${museum.slug}`}
-            className="inline-flex items-center space-x-2 text-xs font-semibold text-gold hover:text-gold-light uppercase tracking-widest transition-colors py-1 px-3 rounded-lg hover:bg-gold/10"
+            className="inline-flex items-center space-x-2 text-xs font-semibold text-gold hover:text-gold-light uppercase tracking-widest transition-colors py-1.5 px-3.5 rounded-lg hover:bg-gold/10"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>← Back to {museum.name}</span>
@@ -119,18 +119,20 @@ export const ArtifactPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Main 2-Column Layer 3 Presentation */}
+      {/* Main Content Area */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        {/* Top Grid: Prominent Wide High-Res Image (col-span-7) + Curatorial Specifications (col-span-5) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
-          {/* LEFT COLUMN: Large Zoomable Original Full High-Res Artifact Photo */}
-          <div className="lg:col-span-6 flex flex-col space-y-4">
-            <div className="relative rounded-2xl bg-[#12151C]/90 border border-gold/30 shadow-gold-glow overflow-hidden aspect-[4/3] sm:aspect-[1/1] flex items-center justify-center backdrop-blur-md">
+          {/* LEFT: Grand Prominent Wide High-Res Artifact Photo Container */}
+          <div className="lg:col-span-7 flex flex-col space-y-4">
+            <div className="relative rounded-3xl bg-[#12151C]/90 border border-gold/30 shadow-gold-glow overflow-hidden aspect-[4/3] sm:aspect-[16/12] flex items-center justify-center backdrop-blur-md">
               {/* Delicate Architectural Gold Corner-Frame Borders */}
-              <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-gold/40 z-20 pointer-events-none" />
-              <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-gold/40 z-20 pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-gold/40 z-20 pointer-events-none" />
-              <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-gold/40 z-20 pointer-events-none" />
+              <div className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-gold/45 z-20 pointer-events-none" />
+              <div className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-gold/45 z-20 pointer-events-none" />
+              <div className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-gold/45 z-20 pointer-events-none" />
+              <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-gold/45 z-20 pointer-events-none" />
 
               {/* Image Container with Dynamic Transform Zoom */}
               <div 
@@ -146,13 +148,13 @@ export const ArtifactPage: React.FC = () => {
                   alt={cleanTitle}
                   referrerPolicy="no-referrer"
                   onError={() => setImgError(true)}
-                  className="w-full h-full object-contain p-3 select-none filter contrast-105"
+                  className="w-full h-full object-contain p-4 select-none filter contrast-105"
                 />
               </div>
 
               {/* Masterpiece Ribbon */}
               {artifact.isFlagship && (
-                <div className="absolute top-4 left-4 flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-gold/90 text-obsidian-950 text-xs font-bold tracking-widest uppercase shadow-md backdrop-blur-sm z-20">
+                <div className="absolute top-4 left-4 flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-gold/90 text-obsidian-950 text-xs font-bold tracking-widest uppercase shadow-md backdrop-blur-sm z-20">
                   <Crown className="w-3.5 h-3.5" />
                   <span>Flagship Treasure</span>
                 </div>
@@ -190,43 +192,43 @@ export const ArtifactPage: React.FC = () => {
             {/* Photo Provenance Note */}
             <div className="flex items-center justify-between text-[11px] text-ivory-dim px-2">
               <span>Verified High-Resolution Cultural Heritage Imagery</span>
-              <span className="text-gold/80">Click image to magnify</span>
+              <span className="text-gold/80">Click image to magnify / zoom</span>
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Metadata Grid, Story, and Wikipedia Link */}
-          <div className="lg:col-span-6 flex flex-col space-y-6">
+          {/* RIGHT: Curatorial Specifications & Accession Metadata */}
+          <div className="lg:col-span-5 flex flex-col space-y-6">
             
-            {/* Category & Era Eyebrow */}
+            {/* Category & Era Badges */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-gold/15 text-gold-light border border-gold/40">
+              <span className="px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-gold/15 text-gold-light border border-gold/40">
                 {artifact.category}
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wider bg-obsidian-900/90 text-ivory-muted border border-gold/20">
+              <span className="px-3.5 py-1 rounded-full text-xs font-medium uppercase tracking-wider bg-obsidian-900/90 text-ivory-muted border border-gold/20">
                 {artifact.era}
               </span>
             </div>
 
             {/* Clean Artifact Title */}
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ivory leading-tight drop-shadow-sm">
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ivory leading-tight drop-shadow-sm">
               {cleanTitle}
             </h1>
 
-            {/* Short Tagline / Summary */}
+            {/* Curatorial Tagline */}
             <p className="text-ivory-muted text-base sm:text-lg leading-relaxed font-light">
               {cleanDesc}
             </p>
 
-            {/* Structured Metadata Grid */}
+            {/* Structured Specifications Grid */}
             <div className="bg-[#12151C]/90 border border-gold/25 rounded-2xl p-6 shadow-obsidian-card backdrop-blur-xl space-y-4">
               <div className="flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-gold pb-2 border-b border-gold/15">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Curatorial Specifications</span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 
-                {/* 1. DATE */}
+                {/* 1. DATE / PERIOD */}
                 <div className="p-3 rounded-xl bg-obsidian-950/80 border border-gold/30">
                   <span className="text-[10px] font-bold tracking-widest uppercase text-gold block mb-1">
                     DATE / PERIOD
@@ -248,7 +250,7 @@ export const ArtifactPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 3. DISCOVERY */}
+                {/* 3. DISCOVERY / PROVENANCE */}
                 <div className="p-3 rounded-xl bg-obsidian-950/80 border border-gold/20 sm:col-span-2">
                   <span className="text-[10px] font-bold tracking-widest uppercase text-gold block mb-1">
                     DISCOVERY / PROVENANCE
@@ -285,35 +287,13 @@ export const ArtifactPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Rich Multi-Paragraph Historical Story */}
-            <div className="space-y-4 pt-2">
-              <div className="flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-gold">
-                <BookOpen className="w-4 h-4" />
-                <span>Historical Narrative & Provenance</span>
-              </div>
-
-              <div className="prose prose-invert max-w-none text-ivory-muted text-sm sm:text-base leading-relaxed space-y-4 bg-[#12151C]/60 p-6 rounded-2xl border border-gold/15 backdrop-blur-md">
-                {artifact.historicalStory.split('\n\n').map((paragraph, pIdx) => {
-                  const cleanP = sanitizeFrontendText(paragraph);
-                  return (
-                    <p
-                      key={pIdx}
-                      className={pIdx === 0 ? "first-letter:font-serif first-letter:text-4xl first-letter:font-bold first-letter:text-gold first-letter:float-left first-letter:mr-3 first-letter:pr-1" : ""}
-                    >
-                      {cleanP}
-                    </p>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Read more on Wikipedia External Link Button */}
-            <div className="pt-4">
+            {/* Read more on Wikipedia Button */}
+            <div>
               <a
                 href={artifact.wikipediaUrl}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex items-center space-x-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-gold-deep via-gold to-gold-warm text-obsidian-950 font-bold text-xs uppercase tracking-widest shadow-gold-glow hover:shadow-gold-glow-lg transition-all transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                className="inline-flex items-center space-x-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-gold-deep via-gold to-gold-warm text-obsidian-950 font-bold text-xs uppercase tracking-widest shadow-gold-glow hover:shadow-gold-glow-lg transition-all transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 <span>Read more on Wikipedia</span>
                 <ExternalLink className="w-4 h-4" />
@@ -322,6 +302,28 @@ export const ArtifactPage: React.FC = () => {
 
           </div>
 
+        </div>
+
+        {/* FULL-WIDTH HISTORICAL NARRATIVE & PROVENANCE CONTAINER (Spanning Left to Right Edge) */}
+        <div className="mt-14 pt-10 border-t border-gold/25">
+          <div className="flex items-center space-x-3 text-sm font-bold uppercase tracking-widest text-gold mb-6 pb-3 border-b border-gold/15">
+            <BookOpen className="w-5 h-5 text-gold" />
+            <span>Historical Narrative & Provenance</span>
+          </div>
+
+          <div className="prose prose-invert max-w-none text-ivory-muted text-base sm:text-lg leading-relaxed space-y-6 bg-[#12151C]/75 p-8 sm:p-12 rounded-3xl border border-gold/25 shadow-obsidian-card backdrop-blur-xl">
+            {artifact.historicalStory.split('\n\n').map((paragraph, pIdx) => {
+              const cleanP = sanitizeFrontendText(paragraph);
+              return (
+                <p
+                  key={pIdx}
+                  className={pIdx === 0 ? "first-letter:font-serif first-letter:text-5xl first-letter:font-bold first-letter:text-gold first-letter:float-left first-letter:mr-3.5 first-letter:pr-1" : ""}
+                >
+                  {cleanP}
+                </p>
+              );
+            })}
+          </div>
         </div>
 
         {/* RELATED ARTIFACTS FROM SAME MUSEUM */}

@@ -63,7 +63,7 @@ export const MUSEUMS: Museum[] = [
     featuredTreasuresSummary: ['Chola Bronze Nataraja (11th c.)', 'Amaravati Buddhist Stupa Reliefs', 'Ardhanariswara Bronze', 'Pallava Stone Carvings']
   },
 
-  // United Kingdom (4 museums)
+  // United Kingdom (5 museums)
   {
     slug: 'british-museum',
     name: 'British Museum',
@@ -111,6 +111,18 @@ export const MUSEUMS: Museum[] = [
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/f/f6/Galer%C3%ADa_Nacional%2C_Londres%2C_Inglaterra%2C_2014-08-07%2C_DD_036.JPG',
     bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/f/f6/Galer%C3%ADa_Nacional%2C_Londres%2C_Inglaterra%2C_2014-08-07%2C_DD_036.JPG',
     featuredTreasuresSummary: ['Van Gogh Sunflowers', 'The Arnolfini Portrait', 'The Fighting Temeraire', 'The Virgin of the Rocks']
+  },
+  {
+    slug: 'ashmolean-museum',
+    name: 'Ashmolean Museum of Art and Archaeology',
+    country: 'United Kingdom',
+    city: 'Oxford',
+    estYear: 1683,
+    shortDesc: 'The University of Oxford’s museum of art and archaeology, the world’s first university museum.',
+    fullDesc: 'Opened in 1683, the Ashmolean houses world-class collections of ancient Egyptian antiquities, Aegean and Minoan treasures, Anglo-Saxon relics such as the Alfred Jewel, and classical drawings by Michelangelo and Raphael.',
+    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/6/6d/Ashmolean_Museum_in_July_2014.jpg',
+    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/6/6d/Ashmolean_Museum_in_July_2014.jpg',
+    featuredTreasuresSummary: ['The Alfred Jewel (9th c.)', 'Minoan Arthur Evans Collection', 'Guy Fawkes Lantern', 'The Messiah Stradivarius']
   },
 
   // Egypt (2 museums)
@@ -203,6 +215,62 @@ export const MUSEUMS: Museum[] = [
     featuredTreasuresSummary: ['Capitoline Wolf Bronze', 'Equestrian Statue of Marcus Aurelius', 'The Dying Gaul', 'Colossus of Constantine']
   },
 
+  // Spain (1 museum)
+  {
+    slug: 'museo-del-prado',
+    name: 'Museo del Prado',
+    country: 'Spain',
+    city: 'Madrid',
+    estYear: 1819,
+    shortDesc: 'The national art museum of Spain, holding the world’s finest collection of European paintings.',
+    fullDesc: 'Designed by Juan de Villanueva and opened in 1819, the Prado is universally renowned for the royal collections of the Spanish Crown, housing supreme masterpieces by Diego Velázquez, Francisco Goya, El Greco, Titian, and Hieronymus Bosch.',
+    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/6/68/Museo_del_Prado_2016_%2825185969599%29.jpg',
+    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/6/68/Museo_del_Prado_2016_%2825185969599%29.jpg',
+    featuredTreasuresSummary: ['Las Meninas (Diego Velázquez)', 'The Garden of Earthly Delights (Hieronymus Bosch)', 'The Third of May 1808 (Francisco Goya)', 'The Nobleman with his Hand on his Chest (El Greco)']
+  },
+
+  // Netherlands (1 museum)
+  {
+    slug: 'rijksmuseum',
+    name: 'Rijksmuseum, Amsterdam',
+    country: 'Netherlands',
+    city: 'Amsterdam',
+    estYear: 1800,
+    shortDesc: 'The national museum of the Netherlands, dedicated to 800 years of Dutch history and Golden Age art.',
+    fullDesc: 'Designed by Pierre Cuypers and opened on Museum Square in 1885, the Rijksmuseum houses more than 1 million objects, centered upon Rembrandt van Rijn’s The Night Watch, Johannes Vermeer’s The Milkmaid, and magnificent Delftware.',
+    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/8/80/South_facade_of_the_Rijksmuseum_Amsterdam_%28DSCF0528%29.jpg',
+    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/8/80/South_facade_of_the_Rijksmuseum_Amsterdam_%28DSCF0528%29.jpg',
+    featuredTreasuresSummary: ['The Night Watch (Rembrandt 1642)', 'The Milkmaid (Johannes Vermeer)', 'The Jewish Bride (Rembrandt)', 'Delft Blue Flower Pyramid']
+  },
+
+  // Germany (1 museum)
+  {
+    slug: 'pergamon-museum',
+    name: 'Pergamon Museum',
+    country: 'Germany',
+    city: 'Berlin',
+    estYear: 1910,
+    shortDesc: 'Monumental architectural museum on Berlin’s Museum Island, housing iconic ancient wonders.',
+    fullDesc: 'Located on Museum Island in Berlin, the Pergamon Museum is celebrated worldwide for its colossal architectural reconstructions of ancient classical and near-eastern monuments, including the Pergamon Altar, Market Gate of Miletus, and the Ishtar Gate of Babylon.',
+    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/4/46/Pergamonmuseum_Front.jpg',
+    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/4/46/Pergamonmuseum_Front.jpg',
+    featuredTreasuresSummary: ['The Ishtar Gate of Babylon (575 BCE)', 'The Pergamon Altar Frieze', 'Market Gate of Miletus', 'Mshatta Facade']
+  },
+
+  // Austria (1 museum)
+  {
+    slug: 'kunsthistorisches-museum',
+    name: 'Kunsthistorisches Museum, Vienna',
+    country: 'Austria',
+    city: 'Vienna',
+    estYear: 1891,
+    shortDesc: 'The imperial Habsburg fine arts palace housing the world’s largest Bruegel collection.',
+    fullDesc: 'Commissioned by Emperor Franz Joseph I on Vienna’s Ringstraße, the Museum of Fine Arts houses the accumulated art treasures of the House of Habsburg, including Pieter Bruegel the Elder’s Tower of Babel and Benvenuto Cellini’s golden Saliera.',
+    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/0/04/Kunsthistorisches_Museum_entrance.jpg',
+    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/0/04/Kunsthistorisches_Museum_entrance.jpg',
+    featuredTreasuresSummary: ['The Tower of Babel (Pieter Bruegel 1563)', 'Cellini Salt Cellar (Saliera)', 'Hunters in the Snow', 'Infanta Margarita Teresa in Blue (Velázquez)']
+  },
+
   // United States (3 museums)
   {
     slug: 'the-metropolitan-museum-of-art',
@@ -217,18 +285,6 @@ export const MUSEUMS: Museum[] = [
     featuredTreasuresSummary: ['The Temple of Dendur (15 BCE)', 'Washington Crossing the Delaware', 'Self-Portrait with a Straw Hat (Van Gogh)', 'Henry II Parade Armor']
   },
   {
-    slug: 'smithsonian-natural-history',
-    name: 'Smithsonian National Museum of Natural History',
-    country: 'United States',
-    city: 'Washington D.C.',
-    estYear: 1910,
-    shortDesc: 'The most visited natural history museum in the world, guardian of the Hope Diamond and ancient fossils.',
-    fullDesc: 'Located on the National Mall in Washington D.C., it houses over 146 million specimens of plants, animals, fossils, minerals, rocks, meteorites, human remains, and the legendary 45.52-carat Hope Diamond.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/e/ea/National_Museum_of_Natural_History_-_2026_%2855255088887%29.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/e/ea/National_Museum_of_Natural_History_-_2026_%2855255088887%29.jpg',
-    featuredTreasuresSummary: ['The Hope Diamond (45.52 carats)', 'Henry the African Bush Elephant', 'Dom Pedro Aquamarine', 'Tyrannosaurus Rex Fossil Skeleton']
-  },
-  {
     slug: 'national-gallery-of-art-dc',
     name: 'National Gallery of Art',
     country: 'United States',
@@ -239,6 +295,18 @@ export const MUSEUMS: Museum[] = [
     coverImage: 'https://upload.wikimedia.org/wikipedia/commons/2/2a/National_Gallery_of_Art_-_2026_%2855255088792%29.jpg',
     bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/2/2a/National_Gallery_of_Art_-_2026_%2855255088792%29.jpg',
     featuredTreasuresSummary: ['Ginevra de’ Benci (Leonardo da Vinci)', 'Alba Madonna (Raphael)', 'Woman with a Balance (Vermeer)', 'Gothic Masterpiece Reliquaries']
+  },
+  {
+    slug: 'cleveland-museum-of-art',
+    name: 'The Cleveland Museum of Art',
+    country: 'United States',
+    city: 'Cleveland',
+    estYear: 1913,
+    shortDesc: 'World-renowned museum recognized for its exceptional Asian, Medieval European, and Islamic antiquities.',
+    fullDesc: 'Renowned for its public trust mission, The Cleveland Museum of Art holds globally significant holdings of Asian art, medieval armor, classical Greek and Roman marbles, and pre-Columbian gold treasures.',
+    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/West_Wing_-_Cleveland_Museum_of_Art_%2828432028946%29.jpg',
+    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/West_Wing_-_Cleveland_Museum_of_Art_%2828432028946%29.jpg',
+    featuredTreasuresSummary: ['Nataraja Chola Bronze', 'Medieval Guelph Treasure Reliquary', 'Caravaggio The Crucifixion of Saint Andrew', 'Bronze Apollo the Python-Slayer']
   },
 
   // Greece (2 museums)
@@ -327,6 +395,10 @@ export const COUNTRIES = [
   'Egypt',
   'France',
   'Italy',
+  'Spain',
+  'Netherlands',
+  'Germany',
+  'Austria',
   'United States',
   'Greece',
   'China',
