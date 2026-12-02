@@ -1,406 +1,429 @@
 import { Museum } from '../types';
+import museumCovers from './museumCovers.json';
+
+type CoverEntry = {
+  coverImage?: string;
+  bannerImage?: string;
+  featuredTreasuresSummary?: string[];
+};
+
+const covers = museumCovers as Record<string, CoverEntry>;
+
+function withCovers(base: Omit<Museum, 'coverImage' | 'bannerImage' | 'featuredTreasuresSummary'> & { fallbackHighlights: string[] }): Museum {
+  const c = covers[base.slug] || {};
+  return {
+    slug: base.slug,
+    name: base.name,
+    country: base.country,
+    city: base.city,
+    estYear: base.estYear,
+    shortDesc: base.shortDesc,
+    fullDesc: base.fullDesc,
+    portalUrl: base.portalUrl,
+    coverImage: c.coverImage || '',
+    bannerImage: c.bannerImage || c.coverImage || '',
+    featuredTreasuresSummary: c.featuredTreasuresSummary && c.featuredTreasuresSummary.length > 0
+      ? c.featuredTreasuresSummary
+      : base.fallbackHighlights
+  };
+}
 
 export const MUSEUMS: Museum[] = [
-  // India (5 museums)
-  {
-    slug: 'national-museum-new-delhi',
-    name: 'National Museum, New Delhi',
-    country: 'India',
-    city: 'New Delhi',
-    estYear: 1949,
-    shortDesc: 'India’s premier cultural institution holding over 200,000 works spanning 5,000 years of civilization.',
-    fullDesc: 'Established in 1949 and inaugurated on Janpath in the heart of New Delhi, the National Museum houses priceless artifacts spanning the Indus Valley Civilization, Maurya, Shunga, Gupta periods, Tanjore paintings, and Mughal miniatures.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/a/ad/India_national_museum_01.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/a/ad/India_national_museum_01.jpg',
-    featuredTreasuresSummary: ['Dancing Girl of Mohenjo-daro', 'Ashokan Edicts & Lion Capital', 'Nativity of Buddha Kushan Relief', 'Gilded Mughal Miniature Manuscripts']
-  },
-  {
-    slug: 'indian-museum-kolkata',
-    name: 'Indian Museum, Kolkata',
-    country: 'India',
-    city: 'Kolkata',
-    estYear: 1814,
-    shortDesc: 'The ninth oldest museum in the world and the oldest and largest museum in Asia.',
-    fullDesc: 'Founded in 1814 by the Asiatic Society of Bengal, this grand neoclassical treasure house holds legendary collections of Gandhara art, Bharhut Buddhist railings, ancient Egyptian mummies, and sacred relics of Gautama Buddha.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/8/8c/Indian_Museum%2C_Courtyard%2C_Kolkata%2C_India.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/8/8c/Indian_Museum%2C_Courtyard%2C_Kolkata%2C_India.jpg',
-    featuredTreasuresSummary: ['Bharhut Stupa Gateway & Railings', 'Ashoka Pillar Rampurva Bull Capital', 'Gandhara Standing Buddha', 'Egyptian Mummy of Ptolemaic Era']
-  },
-  {
-    slug: 'salar-jung-museum',
-    name: 'Salar Jung Museum, Hyderabad',
-    country: 'India',
-    city: 'Hyderabad',
-    estYear: 1951,
-    shortDesc: 'One of the world’s greatest one-man collections of royal European, Asian, and Middle Eastern treasures.',
-    fullDesc: 'Situated on the southern bank of the Musi River in Hyderabad, the Salar Jung Museum was assembled by Nawab Mir Yousuf Ali Khan (Salar Jung III). It contains the legendary double-sided statue of Mephistopheles and Margaretta, the jade daggers of Mughal emperors, and an enchanting 19th-century musical clock.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/a/ac/Salar_Jung_Museum%2C_Hyderabad%2C_India.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/a/ac/Salar_Jung_Museum%2C_Hyderabad%2C_India.jpg',
-    featuredTreasuresSummary: ['Veiled Rebecca (G.B. Benzoni 1876)', 'Double Statue: Mephistopheles & Margaretta', 'Nur Jahan Jade Dagger', 'English Musical Bracket Clock']
-  },
-  {
-    slug: 'csmvs-mumbai',
-    name: 'Chhatrapati Shivaji Maharaj Vastu Sangrahalaya (CSMVS)',
-    country: 'India',
-    city: 'Mumbai',
-    estYear: 1922,
-    shortDesc: 'Mumbai’s magnificent Indo-Saracenic museum holding historic sculpture, miniature paintings, and royal arms.',
-    fullDesc: 'Designed by George Wittet in grand Indo-Saracenic style with influences of Golconda architecture, CSMVS holds exquisite terracotta from the Indus Valley, Amaravati sculptures, and pristine illuminated manuscripts.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/7/79/Chhatrapati_Shivaji_Maharaj_Vastu_Sangrahalaya.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/7/79/Chhatrapati_Shivaji_Maharaj_Vastu_Sangrahalaya.jpg',
-    featuredTreasuresSummary: ['Elephanta Island Brahma Sculpture', 'Jahangir Royal Dagger', 'Bahmani Sultanate Silver Coins', 'Akbar Period Folios']
-  },
-  {
-    slug: 'government-museum-chennai',
-    name: 'Government Museum, Chennai',
-    country: 'India',
-    city: 'Chennai',
-    estYear: 1851,
-    shortDesc: 'World-renowned for the finest collection of Chola Dynasty bronze sculptures, including Nataraja.',
-    fullDesc: 'Also known as the Madras Museum, it is India’s second oldest museum. Its Bronze Gallery is globally celebrated for casting the golden age of South Indian Chola bronze casting into history, led by the divine cosmic dancer Lord Nataraja.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/6/66/Madras_museum_theatre_in_October_2007.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/6/66/Madras_museum_theatre_in_October_2007.jpg',
-    featuredTreasuresSummary: ['Chola Bronze Nataraja (11th c.)', 'Amaravati Buddhist Stupa Reliefs', 'Ardhanariswara Bronze', 'Pallava Stone Carvings']
-  },
-
-  // United Kingdom (5 museums)
-  {
-    slug: 'british-museum',
-    name: 'British Museum',
-    country: 'United Kingdom',
-    city: 'London',
-    estYear: 1753,
-    shortDesc: 'A world museum dedicated to human history, art, and culture from its beginnings to the present day.',
-    fullDesc: 'Its collection of eight million works is among the largest and most comprehensive in existence, illustrating the story of human culture from its beginnings to the present, housing the Rosetta Stone, Parthenon Sculptures, and Sutton Hoo.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/British_Museum_from_NE_2.JPG',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/British_Museum_from_NE_2.JPG',
-    featuredTreasuresSummary: ['The Rosetta Stone (196 BCE)', 'Sutton Hoo Helmet', 'Cyrus Cylinder', 'The Parthenon Sculptures']
-  },
-  {
-    slug: 'tower-of-london',
-    name: 'Tower of London',
-    country: 'United Kingdom',
-    city: 'London',
-    estYear: 1078,
-    shortDesc: 'Her Majesty’s historic castle on the River Thames and guardian of the Crown Jewels of the United Kingdom.',
-    fullDesc: 'Founded by William the Conqueror in 1078, the Tower has been a fortress, royal palace, and infamous prison. Today it guards the dazzling Crown Jewels, including the Imperial State Crown and the legendary Koh-i-Noor diamond.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/e/ec/Tower_of_London_from_the_Shard_%288515883950%29.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/e/ec/Tower_of_London_from_the_Shard_%288515883950%29.jpg',
-    featuredTreasuresSummary: ['The Koh-i-Noor Diamond', 'The Imperial State Crown', 'Cullinan I & II Diamonds', 'Henry VIII’s Silvered Armor']
-  },
-  {
-    slug: 'victoria-and-albert-museum',
-    name: 'Victoria and Albert Museum (V&A)',
-    country: 'United Kingdom',
-    city: 'London',
-    estYear: 1852,
-    shortDesc: 'The world’s leading museum of art, design, and performance, housing 2.3 million objects.',
-    fullDesc: 'Named in honour of Queen Victoria and Prince Albert, the V&A houses collections spanning 5,000 years of human creativity across Europe, North America, Asia, and North Africa, featuring Tipu Sultan’s Tiger and Raphael Cartoons.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/a/ae/Facade_of_the_Victoria_and_Albert_Museum%2C_London-14279991463.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/a/ae/Facade_of_the_Victoria_and_Albert_Museum%2C_London-14279991463.jpg',
-    featuredTreasuresSummary: ['Tipu’s Tiger Mechanical Organ (1793)', 'The Raphael Cartoons', 'Ardabil Carpet (1539)', 'Great Bed of Ware']
-  },
-  {
-    slug: 'national-gallery-london',
-    name: 'National Gallery, London',
-    country: 'United Kingdom',
-    city: 'London',
-    estYear: 1824,
-    shortDesc: 'London’s premier art museum on Trafalgar Square, telling the story of European painting from 1250 to 1900.',
-    fullDesc: 'Housing over 2,300 paintings from the mid-13th century to 1900, the National Gallery features works by Leonardo da Vinci, J.M.W. Turner, Vincent van Gogh, and Rembrandt van Rijn.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/f/f6/Galer%C3%ADa_Nacional%2C_Londres%2C_Inglaterra%2C_2014-08-07%2C_DD_036.JPG',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/f/f6/Galer%C3%ADa_Nacional%2C_Londres%2C_Inglaterra%2C_2014-08-07%2C_DD_036.JPG',
-    featuredTreasuresSummary: ['Van Gogh Sunflowers', 'The Arnolfini Portrait', 'The Fighting Temeraire', 'The Virgin of the Rocks']
-  },
-  {
-    slug: 'ashmolean-museum',
-    name: 'Ashmolean Museum of Art and Archaeology',
-    country: 'United Kingdom',
-    city: 'Oxford',
-    estYear: 1683,
-    shortDesc: 'The University of Oxford’s museum of art and archaeology, the world’s first university museum.',
-    fullDesc: 'Opened in 1683, the Ashmolean houses world-class collections of ancient Egyptian antiquities, Aegean and Minoan treasures, Anglo-Saxon relics such as the Alfred Jewel, and classical drawings by Michelangelo and Raphael.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/6/6d/Ashmolean_Museum_in_July_2014.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/6/6d/Ashmolean_Museum_in_July_2014.jpg',
-    featuredTreasuresSummary: ['The Alfred Jewel (9th c.)', 'Minoan Arthur Evans Collection', 'Guy Fawkes Lantern', 'The Messiah Stradivarius']
-  },
-
-  // Egypt (2 museums)
-  {
-    slug: 'grand-egyptian-museum',
-    name: 'Grand Egyptian Museum',
-    country: 'Egypt',
-    city: 'Giza',
-    estYear: 2024,
-    shortDesc: 'The largest archaeological museum complex in the world, overlooking the Pyramids of Giza.',
-    fullDesc: 'Covering 500,000 square metres adjacent to the Giza Plateau, the Grand Egyptian Museum displays the complete King Tutankhamun collection for the first time in history alongside thousands of rare Pharaonic wonders.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/0/04/Grand_Egyptian_Museum_2025.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/0/04/Grand_Egyptian_Museum_2025.jpg',
-    featuredTreasuresSummary: ['Gold Mask of Tutankhamun', 'Innermost Gold Coffin of Tutankhamun', 'Khufu Solar Ship', 'Colossus of Ramesses II']
-  },
-  {
-    slug: 'egyptian-museum-cairo',
-    name: 'Egyptian Museum, Cairo',
-    country: 'Egypt',
-    city: 'Cairo',
-    estYear: 1902,
-    shortDesc: 'The historic Tahrir Square museum containing over 120,000 ancient Egyptian antiquities.',
-    fullDesc: 'Designed by Marcel Dourgnon and opened in 1902, the Museum of Egyptian Antiquities houses the monumental Narmer Palette, the statues of Khafre, and treasures from Tanis and the Old Kingdom.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/d/d1/Facade_of_the_Egyptian_Museum%2C_Tahrir_Square%2C_Cairo%2C_Egypt1.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/d/d1/Facade_of_the_Egyptian_Museum%2C_Tahrir_Square%2C_Cairo%2C_Egypt1.jpg',
-    featuredTreasuresSummary: ['The Narmer Palette (3100 BCE)', 'Diorite Statue of Khafre', 'Statue of Rahotep and Nofret', 'Gold Mask of Psusennes I']
-  },
-
-  // France (2 museums)
-  {
-    slug: 'louvre-museum',
-    name: 'Louvre Museum',
-    country: 'France',
-    city: 'Paris',
-    estYear: 1793,
-    shortDesc: 'The world’s most visited museum and a historic monument in Paris housing the Mona Lisa.',
-    fullDesc: 'Originally a 12th-century fortress and royal palace, the Musée du Louvre opened to the public in 1793 during the French Revolution. It showcases masterworks from ancient civilizations up to the mid-19th century.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/6/66/Louvre_Museum_Wikimedia_Commons.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/6/66/Louvre_Museum_Wikimedia_Commons.jpg',
-    featuredTreasuresSummary: ['Mona Lisa by Leonardo da Vinci', 'Winged Victory of Samothrace', 'Venus de Milo', 'Code of Hammurabi']
-  },
-  {
-    slug: 'musee-d-orsay',
-    name: 'Musée d’Orsay',
-    country: 'France',
-    city: 'Paris',
-    estYear: 1986,
-    shortDesc: 'Housed in a grand Beaux-Arts railway station, home to the largest collection of Impressionist masterpieces.',
-    fullDesc: 'Located on the left bank of the Seine, Musée d’Orsay holds mainly French art dating from 1848 to 1914, including masterworks by Monet, Manet, Degas, Renoir, Cézanne, Gauguin, and Van Gogh.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/7/7c/Mus%C3%A9e_d%27Orsay%2C_North-West_view%2C_Paris_7e_140402.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/7/7c/Mus%C3%A9e_d%27Orsay%2C_North-West_view%2C_Paris_7e_140402.jpg',
-    featuredTreasuresSummary: ['Van Gogh Starry Night Over the Rhône', 'Monet Blue Water Lilies', 'Manet Olympia', 'Rodin The Thinker (Bronze)']
-  },
-
-  // Italy (3 museums)
-  {
-    slug: 'uffizi-gallery',
-    name: 'Uffizi Gallery',
-    country: 'Italy',
-    city: 'Florence',
-    estYear: 1581,
-    shortDesc: 'The cradle of the Italian Renaissance, holding Botticelli’s Birth of Venus and Michelangelo’s Doni Tondo.',
-    fullDesc: 'Designed by Giorgio Vasari in 1560 for Cosimo I de’ Medici, the Uffizi Gallery displays the greatest collection of Italian Renaissance paintings, including masterpieces by Giotto, Botticelli, Leonardo, Raphael, and Caravaggio.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/d/d7/Florence%2C_Italy_-_panoramio_%28125%29.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/d/d7/Florence%2C_Italy_-_panoramio_%28125%29.jpg',
-    featuredTreasuresSummary: ['The Birth of Venus (Botticelli 1485)', 'Primavera (Botticelli)', 'Annunciation (Leonardo da Vinci)', 'Medusa (Caravaggio)']
-  },
-  {
-    slug: 'vatican-museums',
-    name: 'Vatican Museums',
-    country: 'Italy',
-    city: 'Vatican City / Rome',
-    estYear: 1506,
-    shortDesc: 'The public art museums of Vatican City showcasing immense papal art collections and the Sistine Chapel.',
-    fullDesc: 'Founded by Pope Julius II in the early 16th century, the Vatican Museums trace human creativity through classical Roman sculptures, the Raphael Rooms, and Michelangelo’s ceiling in the Sistine Chapel.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/f/f8/Vatican_Museums_entrance_2016.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/f/f8/Vatican_Museums_entrance_2016.jpg',
-    featuredTreasuresSummary: ['The Sistine Chapel Ceiling', 'The School of Athens (Raphael)', 'Laocoön and His Sons', 'Apollo Belvedere']
-  },
-  {
-    slug: 'capitoline-museums',
-    name: 'Capitoline Museums',
-    country: 'Italy',
-    city: 'Rome',
-    estYear: 1471,
-    shortDesc: 'Considered the world’s oldest public museum, founded when Pope Sixtus IV donated bronze sculptures.',
-    fullDesc: 'Perched on the Capitoline Hill in Rome, its history dates back to 1471. It holds the bronze She-Wolf suckling Romulus and Remus, the equestrian statue of Marcus Aurelius, and colossal Hellenistic marble heads.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/3/34/0_Cordonata_-_Dioscuri_-_Palazzo_Senatorio.JPG',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/3/34/0_Cordonata_-_Dioscuri_-_Palazzo_Senatorio.JPG',
-    featuredTreasuresSummary: ['Capitoline Wolf Bronze', 'Equestrian Statue of Marcus Aurelius', 'The Dying Gaul', 'Colossus of Constantine']
-  },
-
-  // Spain (1 museum)
-  {
-    slug: 'museo-del-prado',
-    name: 'Museo del Prado',
-    country: 'Spain',
-    city: 'Madrid',
-    estYear: 1819,
-    shortDesc: 'The national art museum of Spain, holding the world’s finest collection of European paintings.',
-    fullDesc: 'Designed by Juan de Villanueva and opened in 1819, the Prado is universally renowned for the royal collections of the Spanish Crown, housing supreme masterpieces by Diego Velázquez, Francisco Goya, El Greco, Titian, and Hieronymus Bosch.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/6/68/Museo_del_Prado_2016_%2825185969599%29.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/6/68/Museo_del_Prado_2016_%2825185969599%29.jpg',
-    featuredTreasuresSummary: ['Las Meninas (Diego Velázquez)', 'The Garden of Earthly Delights (Hieronymus Bosch)', 'The Third of May 1808 (Francisco Goya)', 'The Nobleman with his Hand on his Chest (El Greco)']
-  },
-
-  // Netherlands (1 museum)
-  {
-    slug: 'rijksmuseum',
-    name: 'Rijksmuseum, Amsterdam',
-    country: 'Netherlands',
-    city: 'Amsterdam',
-    estYear: 1800,
-    shortDesc: 'The national museum of the Netherlands, dedicated to 800 years of Dutch history and Golden Age art.',
-    fullDesc: 'Designed by Pierre Cuypers and opened on Museum Square in 1885, the Rijksmuseum houses more than 1 million objects, centered upon Rembrandt van Rijn’s The Night Watch, Johannes Vermeer’s The Milkmaid, and magnificent Delftware.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/8/80/South_facade_of_the_Rijksmuseum_Amsterdam_%28DSCF0528%29.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/8/80/South_facade_of_the_Rijksmuseum_Amsterdam_%28DSCF0528%29.jpg',
-    featuredTreasuresSummary: ['The Night Watch (Rembrandt 1642)', 'The Milkmaid (Johannes Vermeer)', 'The Jewish Bride (Rembrandt)', 'Delft Blue Flower Pyramid']
-  },
-
-  // Germany (1 museum)
-  {
-    slug: 'pergamon-museum',
-    name: 'Pergamon Museum',
-    country: 'Germany',
-    city: 'Berlin',
-    estYear: 1910,
-    shortDesc: 'Monumental architectural museum on Berlin’s Museum Island, housing iconic ancient wonders.',
-    fullDesc: 'Located on Museum Island in Berlin, the Pergamon Museum is celebrated worldwide for its colossal architectural reconstructions of ancient classical and near-eastern monuments, including the Pergamon Altar, Market Gate of Miletus, and the Ishtar Gate of Babylon.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/4/46/Pergamonmuseum_Front.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/4/46/Pergamonmuseum_Front.jpg',
-    featuredTreasuresSummary: ['The Ishtar Gate of Babylon (575 BCE)', 'The Pergamon Altar Frieze', 'Market Gate of Miletus', 'Mshatta Facade']
-  },
-
-  // Austria (1 museum)
-  {
-    slug: 'kunsthistorisches-museum',
-    name: 'Kunsthistorisches Museum, Vienna',
-    country: 'Austria',
-    city: 'Vienna',
-    estYear: 1891,
-    shortDesc: 'The imperial Habsburg fine arts palace housing the world’s largest Bruegel collection.',
-    fullDesc: 'Commissioned by Emperor Franz Joseph I on Vienna’s Ringstraße, the Museum of Fine Arts houses the accumulated art treasures of the House of Habsburg, including Pieter Bruegel the Elder’s Tower of Babel and Benvenuto Cellini’s golden Saliera.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/0/04/Kunsthistorisches_Museum_entrance.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/0/04/Kunsthistorisches_Museum_entrance.jpg',
-    featuredTreasuresSummary: ['The Tower of Babel (Pieter Bruegel 1563)', 'Cellini Salt Cellar (Saliera)', 'Hunters in the Snow', 'Infanta Margarita Teresa in Blue (Velázquez)']
-  },
-
-  // United States (3 museums)
-  {
+  // United States (9 museums)
+  withCovers({
     slug: 'the-metropolitan-museum-of-art',
-    name: 'The Metropolitan Museum of Art (The Met)',
+    name: 'The Metropolitan Museum of Art',
     country: 'United States',
     city: 'New York',
     estYear: 1870,
+    portalUrl: 'https://www.metmuseum.org/art/collection',
     shortDesc: 'The largest art museum in the Americas, presenting over 5,000 years of art from every corner of the world.',
-    fullDesc: 'Located on the eastern edge of Central Park in New York City, The Met’s collection spans Egyptian temples (The Temple of Dendur), American decorative arts, European masters, Asian porcelain, and medieval armor.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/3/30/Metropolitan_Museum_of_Art_%28The_Met%29_-_Central_Park%2C_NYC.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/3/30/Metropolitan_Museum_of_Art_%28The_Met%29_-_Central_Park%2C_NYC.jpg',
-    featuredTreasuresSummary: ['The Temple of Dendur (15 BCE)', 'Washington Crossing the Delaware', 'Self-Portrait with a Straw Hat (Van Gogh)', 'Henry II Parade Armor']
-  },
-  {
-    slug: 'national-gallery-of-art-dc',
+    fullDesc: 'Located on Fifth Avenue in New York City, The Met’s encyclopedic collection spans ancient Egyptian temples, classical Greek and Roman sculpture, Islamic calligraphy, medieval European arms and armor, and master paintings.',
+    fallbackHighlights: ['Temple of Dendur', 'European Old Masters', 'Medieval Arms & Armor', 'Ancient Near Eastern Reliefs']
+  }),
+  withCovers({
+    slug: 'national-gallery-of-art',
     name: 'National Gallery of Art',
     country: 'United States',
-    city: 'Washington D.C.',
+    city: 'Washington, D.C.',
     estYear: 1937,
-    shortDesc: 'The national art museum of the US, home to the only Leonardo da Vinci painting in the Americas.',
-    fullDesc: 'Founded by Andrew W. Mellon and established by the US Congress, the museum’s West and East Buildings exhibit masterpieces from the Byzantine era to contemporary art, including Ginevra de’ Benci by Leonardo da Vinci.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/2/2a/National_Gallery_of_Art_-_2026_%2855255088792%29.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/2/2a/National_Gallery_of_Art_-_2026_%2855255088792%29.jpg',
-    featuredTreasuresSummary: ['Ginevra de’ Benci (Leonardo da Vinci)', 'Alba Madonna (Raphael)', 'Woman with a Balance (Vermeer)', 'Gothic Masterpiece Reliquaries']
-  },
-  {
+    portalUrl: 'https://www.nga.gov/artworks',
+    shortDesc: 'The national art museum of the United States, preserving European Renaissance masters and American heritage.',
+    fullDesc: 'Established by the US Congress in 1937 on the National Mall in Washington, D.C., the National Gallery of Art maintains one of the world’s finest open-access collections of paintings, sculpture, prints, and drawings.',
+    fallbackHighlights: ['Italian Renaissance Panels', 'Dutch Golden Age Landscapes', 'French Impressionist Works', '18th–19th c. Sculpture']
+  }),
+  withCovers({
     slug: 'cleveland-museum-of-art',
     name: 'The Cleveland Museum of Art',
     country: 'United States',
     city: 'Cleveland',
     estYear: 1913,
-    shortDesc: 'World-renowned museum recognized for its exceptional Asian, Medieval European, and Islamic antiquities.',
-    fullDesc: 'Renowned for its public trust mission, The Cleveland Museum of Art holds globally significant holdings of Asian art, medieval armor, classical Greek and Roman marbles, and pre-Columbian gold treasures.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/West_Wing_-_Cleveland_Museum_of_Art_%2828432028946%29.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/West_Wing_-_Cleveland_Museum_of_Art_%2828432028946%29.jpg',
-    featuredTreasuresSummary: ['Nataraja Chola Bronze', 'Medieval Guelph Treasure Reliquary', 'Caravaggio The Crucifixion of Saint Andrew', 'Bronze Apollo the Python-Slayer']
-  },
+    portalUrl: 'https://www.clevelandart.org/art/collection/search',
+    shortDesc: 'Internationally celebrated for its open-access holdings of Asian art, medieval Europe, and classical antiquity.',
+    fullDesc: 'Founded in 1913 in Wade Park, The Cleveland Museum of Art holds globally renowned collections of European Old Masters, Asian porcelain and bronze, medieval armor, and ancient Mediterranean sculpture.',
+    fallbackHighlights: ['Medieval Reliquaries', 'East Asian Ceramics', 'European Portraits', 'Classical Bronzes']
+  }),
+  withCovers({
+    slug: 'j-paul-getty-museum',
+    name: 'J. Paul Getty Museum',
+    country: 'United States',
+    city: 'Los Angeles',
+    estYear: 1954,
+    portalUrl: 'https://www.getty.edu/art/collection/',
+    shortDesc: 'World-renowned collection of Greek, Roman, and Etruscan antiquities, illuminated manuscripts, and European paintings.',
+    fullDesc: 'Displayed across the Getty Center and the Getty Villa in Los Angeles, the museum’s permanent collection preserves ancient Mediterranean bronzes and marbles, illuminated manuscripts, French decorative arts, and European masterworks.',
+    fallbackHighlights: ['Greek & Roman Marbles', 'Illuminated Manuscripts', 'French Decorative Arts', 'European Paintings']
+  }),
+  withCovers({
+    slug: 'minneapolis-institute-of-art',
+    name: 'Minneapolis Institute of Art (Mia)',
+    country: 'United States',
+    city: 'Minneapolis',
+    estYear: 1883,
+    portalUrl: 'https://collections.artsmia.org/',
+    shortDesc: 'Encyclopedic fine arts institution famous for ancient Chinese bronzes, Japanese screens, and European Old Masters.',
+    fullDesc: 'Founded in 1883, the Minneapolis Institute of Art holds over 90,000 artworks spanning 5,000 years, featuring Rembrandt’s Lucretia, Shang dynasty ritual bronzes, and Edo-period Japanese screens.',
+    fallbackHighlights: ['Lucretia by Rembrandt', 'Shang Ritual Bronzes', 'Edo Folding Screens', 'African & Oceanic Carvings']
+  }),
+  withCovers({
+    slug: 'smithsonian-asian-art',
+    name: 'Smithsonian National Museum of Asian Art',
+    country: 'United States',
+    city: 'Washington, D.C.',
+    estYear: 1923,
+    portalUrl: 'https://asia.si.edu/explore-art-collection/',
+    shortDesc: 'The Freer Gallery of Art and Arthur M. Sackler Gallery, premier global center for Asian and Islamic heritage.',
+    fullDesc: 'Opened on the National Mall in 1923, the Freer and Sackler Galleries preserve priceless Chinese jades and ceramics, Japanese screens, Persian manuscripts, and ancient Near Eastern metalwork.',
+    fallbackHighlights: ['Chinese Ritual Jades', 'Persian Illuminated Folios', 'Japanese Ink Scrolls', 'Ancient Near Eastern Silver']
+  }),
+  withCovers({
+    slug: 'smithsonian-american-art',
+    name: 'Smithsonian American Art Museum',
+    country: 'United States',
+    city: 'Washington, D.C.',
+    estYear: 1829,
+    portalUrl: 'https://americanart.si.edu/art/browse',
+    shortDesc: 'The nation’s oldest federal art collection, chronicling American painting, sculpture, and folk art before 1920.',
+    fullDesc: 'Tracing its origins to 1829, the Smithsonian American Art Museum preserves Hudson River School landscapes, colonial portraiture, Gilded Age sculpture, and early 20th-century prints.',
+    fallbackHighlights: ['Hudson River Landscapes', 'Colonial Portraiture', '19th c. Marble Sculpture', 'Early American Miniatures']
+  }),
+  withCovers({
+    slug: 'cooper-hewitt-smithsonian',
+    name: 'Cooper Hewitt, Smithsonian Design Museum',
+    country: 'United States',
+    city: 'New York',
+    estYear: 1897,
+    portalUrl: 'https://collection.cooperhewitt.org/',
+    shortDesc: 'Housed in the historic Andrew Carnegie Mansion, preserving centuries of drawings, textiles, and metalwork.',
+    fullDesc: 'Founded in 1897 by the Hewitt sisters in New York, Cooper Hewitt holds centuries of architectural drawings, Renaissance textiles, silverwork, ceramics, and historic wallpapers.',
+    fallbackHighlights: ['Architectural Drawings', 'Renaissance Textiles', 'Historic Metalwork', 'Porcelain & Glass']
+  }),
+  withCovers({
+    slug: 'smithsonian-american-history',
+    name: 'Smithsonian National Museum of American History',
+    country: 'United States',
+    city: 'Washington, D.C.',
+    estYear: 1964,
+    portalUrl: 'https://americanhistory.si.edu/collections',
+    shortDesc: 'Guardian of American civic, military, scientific, and cultural artifacts from colonial times through 1920.',
+    fullDesc: 'Preserving historic battle flags, early patents, historical coins, Revolutionary textiles, and 19th-century instruments, the National Museum of American History documents the material story of the United States.',
+    fallbackHighlights: ['Revolutionary War Flags', '19th c. Patent Models', 'Historic Numismatics', 'Early Scientific Instruments']
+  }),
 
-  // Greece (2 museums)
-  {
-    slug: 'acropolis-museum',
-    name: 'Acropolis Museum',
-    country: 'Greece',
-    city: 'Athens',
-    estYear: 2009,
-    shortDesc: 'An architectural jewel at the foot of the Acropolis dedicated to the findings of the Sacred Rock.',
-    fullDesc: 'Designed by Bernard Tschumi, the museum houses every artifact found on the rock and surrounding slopes of the Acropolis, from the Greek Bronze Age to Roman and Byzantine Greece, including the original Caryatids.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/2/22/New_Acropolis_Museum_building_in_Athens%2C_Greece.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/2/22/New_Acropolis_Museum_building_in_Athens%2C_Greece.jpg',
-    featuredTreasuresSummary: ['The Caryatids of Erechtheion', 'Parthenon Frieze Slabs', 'Kritios Boy (480 BCE)', 'Moschophoros (Calf-Bearer)']
-  },
-  {
+  // United Kingdom (3 museums)
+  withCovers({
+    slug: 'victoria-and-albert-museum',
+    name: 'Victoria and Albert Museum (V&A)',
+    country: 'United Kingdom',
+    city: 'London',
+    estYear: 1852,
+    portalUrl: 'https://collections.vam.ac.uk/',
+    shortDesc: 'The world’s leading museum of art and design, housing 5,000 years of sculpture, textiles, ceramics, and jewels.',
+    fullDesc: 'Founded in 1852 in South Kensington, London, the V&A preserves Renaissance marble reliefs, Persian carpets, medieval liturgical metalwork, Japanese netsuke, and European decorative masterworks.',
+    fallbackHighlights: ['Renaissance Sculpture', 'Historical Textiles', 'Liturgical Metalwork', 'Ceramic Masterpieces']
+  }),
+  withCovers({
+    slug: 'national-gallery-london',
+    name: 'The National Gallery',
+    country: 'United Kingdom',
+    city: 'London',
+    estYear: 1824,
+    portalUrl: 'https://www.nationalgallery.org.uk/paintings/explore-the-collection',
+    shortDesc: 'London’s premier art museum on Trafalgar Square, telling the story of European painting from 1250 to 1900.',
+    fullDesc: 'Established in 1824, The National Gallery houses over 2,300 Western European paintings by Leonardo da Vinci, Jan van Eyck, Rembrandt, Turner, and Vincent van Gogh.',
+    fallbackHighlights: ['Sunflowers (Van Gogh)', 'The Arnolfini Portrait', 'Renaissance Altarpieces', 'Dutch Seascapes']
+  }),
+  withCovers({
+    slug: 'fitzwilliam-museum',
+    name: 'The Fitzwilliam Museum',
+    country: 'United Kingdom',
+    city: 'Cambridge',
+    estYear: 1816,
+    portalUrl: 'https://fitzmuseum.cam.ac.uk/explore-our-collection',
+    shortDesc: 'The art and antiquities museum of the University of Cambridge, renowned for illuminated manuscripts and coins.',
+    fullDesc: 'Founded in 1816 through the bequest of Viscount Fitzwilliam, Cambridge’s flagship museum preserves medieval illuminated manuscripts, ancient Egyptian sarcophagi, classical Greek vases, and European Old Masters.',
+    fallbackHighlights: ['Illuminated Manuscripts', 'Egyptian Antiquities', 'Greek Red-Figure Vases', 'Medieval Coins']
+  }),
+
+  // France (1 museum)
+  withCovers({
+    slug: 'louvre-museum',
+    name: 'Musée du Louvre',
+    country: 'France',
+    city: 'Paris',
+    estYear: 1793,
+    portalUrl: 'https://collections.louvre.fr/en/',
+    shortDesc: 'The historic royal palace on the Seine housing classical antiquities, Islamic art, and European masterpieces.',
+    fullDesc: 'Opened to the public in 1793 inside the Louvre Palace, the Musée du Louvre showcases iconic works spanning ancient Mesopotamia, Pharaonic Egypt, Classical Greece, and Renaissance Italy and France.',
+    fallbackHighlights: ['Classical Marble Sculpture', 'Egyptian Royal Relics', 'French & Italian Paintings', 'Near Eastern Antiquities']
+  }),
+
+  // Netherlands (1 museum)
+  withCovers({
+    slug: 'rijksmuseum',
+    name: 'Rijksmuseum',
+    country: 'Netherlands',
+    city: 'Amsterdam',
+    estYear: 1800,
+    portalUrl: 'https://www.rijksmuseum.nl/en/collection',
+    shortDesc: 'The national museum of the Netherlands, dedicated to Dutch Golden Age painting, Delftware, and maritime history.',
+    fullDesc: 'Founded in 1800 and housed in Pierre Cuypers’ neo-Gothic palace on Museumplein, the Rijksmuseum holds masterpieces by Rembrandt, Vermeer, Frans Hals, and Jan Steen alongside historic Asian trade porcelain.',
+    fallbackHighlights: ['Dutch Golden Age Canvas', 'Delft Blue Ceramics', 'Maritime Relics', '17th c. Silverwork']
+  }),
+
+  // Denmark (1 museum)
+  withCovers({
+    slug: 'statens-museum-for-kunst',
+    name: 'Statens Museum for Kunst (National Gallery of Denmark)',
+    country: 'Denmark',
+    city: 'Copenhagen',
+    estYear: 1896,
+    portalUrl: 'https://open.smk.dk/',
+    shortDesc: 'Denmark’s national gallery, holding seven centuries of European and Nordic painting, sculpture, and royal art.',
+    fullDesc: 'Descending from the royal art chambers of Danish monarchs, SMK in Copenhagen holds extensive collections of Dutch and Flemish Old Masters, Danish Golden Age paintings, and classical sculpture.',
+    fallbackHighlights: ['Nordic Golden Age', 'Flemish Old Masters', 'Royal Print Room', 'European Bronze Sculpture']
+  }),
+
+  // Germany (6 museums)
+  withCovers({
+    slug: 'pergamon-museum',
+    name: 'Pergamon Museum — Ancient Near East & Antiquities',
+    country: 'Germany',
+    city: 'Berlin',
+    estYear: 1910,
+    portalUrl: 'https://smb.museum-digital.de/',
+    shortDesc: 'Monumental Museum Island institution uniting the Vorderasiatisches Museum and Antikensammlung.',
+    fullDesc: 'Located on Berlin’s UNESCO Museum Island, the Pergamon collections preserve Mesopotamian cylinder seals, Babylonian glazed reliefs, Hellenistic marble friezes, and Roman architectural fragments.',
+    fallbackHighlights: ['Mesopotamian Cylinder Seals', 'Hellenistic Marbles', 'Assyrian Stone Reliefs', 'Classical Terracottas']
+  }),
+  withCovers({
+    slug: 'neues-museum-berlin',
+    name: 'Neues Museum — Egyptian Museum Berlin',
+    country: 'Germany',
+    city: 'Berlin',
+    estYear: 1855,
+    portalUrl: 'https://smb.museum-digital.de/',
+    shortDesc: 'Museum Island home of the Ägyptisches Museum und Papyrussammlung, spanning four millennia along the Nile.',
+    fullDesc: 'Housed in the restored Neues Museum in Berlin, the Egyptian Museum and Papyrus Collection safeguards Amarna-period royal portraits, Old Kingdom reliefs, stone stelae, ushabtis, and funerary papyri.',
+    fallbackHighlights: ['Amarna Royal Portraits', 'Funerary Stelae', 'Hieratic Papyri', 'Bronze Deities']
+  }),
+  withCovers({
+    slug: 'bode-museum-berlin',
+    name: 'Bode-Museum — Sculpture & Byzantine Art',
+    country: 'Germany',
+    city: 'Berlin',
+    estYear: 1904,
+    portalUrl: 'https://smb.museum-digital.de/',
+    shortDesc: 'Grand neo-Baroque palace at the tip of Museum Island housing European sculpture and Late Antique icons.',
+    fullDesc: 'Opened in 1904 as the Kaiser-Friedrich-Museum, the Bode-Museum preserves Early Christian ivory carvings, Byzantine mosaics, Gothic limewood figures, and Italian Renaissance bronzes.',
+    fallbackHighlights: ['Byzantine Ivory Carvings', 'Gothic Wood Sculpture', 'Renaissance Bronzes', 'Early Christian Icons']
+  }),
+  withCovers({
+    slug: 'gemaeldegalerie-berlin',
+    name: 'Gemäldegalerie Berlin',
+    country: 'Germany',
+    city: 'Berlin',
+    estYear: 1830,
+    portalUrl: 'https://smb.museum-digital.de/',
+    shortDesc: 'One of the world’s foremost collections of European Old Master paintings from the 13th to 18th centuries.',
+    fullDesc: 'Founded in 1830, Berlin’s Gemäldegalerie exhibits landmark panel and canvas paintings by Albrecht Dürer, Lucas Cranach, Jan van Eyck, Rembrandt, Vermeer, Caravaggio, and Botticelli.',
+    fallbackHighlights: ['German Renaissance Panels', 'Netherlandish Masters', 'Italian Baroque Canvas', 'Dutch Portraiture']
+  }),
+  withCovers({
+    slug: 'muenzkabinett-berlin',
+    name: 'Münzkabinett Berlin (Numismatic Cabinet)',
+    country: 'Germany',
+    city: 'Berlin',
+    estYear: 1868,
+    portalUrl: 'https://smb.museum-digital.de/',
+    shortDesc: 'One of the oldest and largest numismatic collections on Earth, tracing monetary history from 7th c. BCE.',
+    fullDesc: 'Originating from the 16th-century Brandenburg-Prussian electoral cabinet, Berlin’s Münzkabinett houses ancient Greek silver tetradrachms, Roman imperial aurei, Islamic dinars, and Renaissance portrait medals.',
+    fallbackHighlights: ['Greek Silver Tetradrachms', 'Roman Imperial Aurei', 'Medieval Bracteates', 'Renaissance Medals']
+  }),
+  withCovers({
+    slug: 'museum-fuer-asiatische-kunst',
+    name: 'Museum für Asiatische Kunst (Berlin)',
+    country: 'Germany',
+    city: 'Berlin',
+    estYear: 1906,
+    portalUrl: 'https://smb.museum-digital.de/',
+    shortDesc: 'Historic German national collection of Silk Road murals, East Asian ceramics, lacquerware, and bronzes.',
+    fullDesc: 'Tracing its foundation to 1906, the Asian Art Museum in Berlin holds rare Central Asian Buddhist wall paintings, Tang and Ming ceramics, Japanese woodblock prints, and Himalayan bronzes.',
+    fallbackHighlights: ['Silk Road Buddhist Art', 'Chinese Imperial Ceramics', 'Japanese Woodblock Prints', 'Carved Lacquerware']
+  }),
+
+  // Austria (1 museum)
+  withCovers({
+    slug: 'kunsthistorisches-museum',
+    name: 'Kunsthistorisches Museum Wien',
+    country: 'Austria',
+    city: 'Vienna',
+    estYear: 1891,
+    portalUrl: 'https://www.khm.at/en/research/collections',
+    shortDesc: 'Vienna’s imperial fine arts palace, home to the world’s largest Bruegel holdings and the Habsburg Kunstkammer.',
+    fullDesc: 'Commissioned by Emperor Franz Joseph I and opened in 1891, the Kunsthistorisches Museum preserves Renaissance goldsmithing, classical Roman cameos, and master paintings collected over centuries by the House of Habsburg.',
+    fallbackHighlights: ['Habsburg Imperial Paintings', 'Kunstkammer Goldsmithing', 'Classical Roman Cameos', 'Northern Renaissance Works']
+  }),
+
+  // Greece (1 museum)
+  withCovers({
     slug: 'national-archaeological-museum-athens',
     name: 'National Archaeological Museum, Athens',
     country: 'Greece',
     city: 'Athens',
     estYear: 1829,
-    shortDesc: 'The largest archaeological museum in Greece and one of the most important museums in the world for ancient art.',
-    fullDesc: 'Its rich collections contain more than 11,000 exhibits representing all civilizations that flourished in Greece from prehistoric times to late antiquity, including the Gold Mask of Agamemnon and the Antikythera Mechanism.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Arch%C3%A4ologisches_Nationalmuseum_Athen.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Arch%C3%A4ologisches_Nationalmuseum_Athen.jpg',
-    featuredTreasuresSummary: ['Mask of Agamemnon (1550 BCE)', 'The Antikythera Mechanism', 'Bronze God of Artemision (Zeus/Poseidon)', 'Jockey of Artemision']
-  },
+    portalUrl: 'https://www.namuseum.gr/en/collections/',
+    shortDesc: 'Greece’s largest archaeological museum, guardian of Mycenaean royal gold and classical Greek bronzes.',
+    fullDesc: 'Founded in 1829, the National Archaeological Museum in Athens preserves iconic treasures from Neolithic Greece, Cycladic marble figurines, Mycenae’s Grave Circle A, the Antikythera Mechanism, and classical Attic sculpture.',
+    fallbackHighlights: ['Mask of Agamemnon', 'Vapheio Gold Cups', 'Cycladic Marble Figures', 'Hellenistic Bronzes']
+  }),
 
-  // China (2 museums)
-  {
-    slug: 'palace-museum-beijing',
-    name: 'Palace Museum (Forbidden City)',
-    country: 'China',
-    city: 'Beijing',
-    estYear: 1925,
-    shortDesc: 'The imperial palace of the Ming and Qing dynasties, holding over 1.8 million imperial treasures.',
-    fullDesc: 'Housed in the Forbidden City, the heart of Beijing, the Palace Museum holds the world’s largest collection of ancient Chinese ceramics, calligraphy, jade carvings, imperial clocks, and silk robes.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/6/67/Hall_of_Supreme_Harmony.JPG',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/6/67/Hall_of_Supreme_Harmony.JPG',
-    featuredTreasuresSummary: ['Along the River During Qingming Festival', 'Imperial Jadeite Cabbage', 'Qianlong Emperor Imperial Seal', 'Gold Dragon Robe of Ming Dynasty']
-  },
-  {
-    slug: 'national-museum-of-china',
-    name: 'National Museum of China',
-    country: 'China',
-    city: 'Beijing',
-    estYear: 2003,
-    shortDesc: 'One of the largest museums in the world, chronicling Chinese history from Yuanmou Man to the modern era.',
-    fullDesc: 'Flanking Tiananmen Square in Beijing, this museum preserves over 1.4 million items highlighting the bronze culture of Shang and Zhou, Han dynasty jade burial suits, and Tang sancai ceramics.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/0/08/62684-Beijing-Tiananmen-Square_%2828609003992%29.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/0/08/62684-Beijing-Tiananmen-Square_%2828609003992%29.jpg',
-    featuredTreasuresSummary: ['Houmuwu Ding Bronze Cauldron (1300 BCE)', 'Jade Burial Suit sewn with Gold Wire', 'Tang Dynasty Sancai Camel', 'Eagle-shaped Pottery Ding']
-  },
-
-  // Japan (2 museums)
-  {
+  // Japan (4 museums)
+  withCovers({
     slug: 'tokyo-national-museum',
     name: 'Tokyo National Museum',
     country: 'Japan',
     city: 'Tokyo',
     estYear: 1872,
-    shortDesc: 'The oldest and largest art museum in Japan, preserving 120,000 cultural properties including National Treasures.',
-    fullDesc: 'Located in Ueno Park, Tokyo, it collects and preserves comprehensive Japanese art and archaeological artifacts from ancient Jomon pottery and samurai swords to ukiyo-e woodblock prints and Buddhist statuary.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Tokyo_National_Museum%2C_Honkan_2010.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Tokyo_National_Museum%2C_Honkan_2010.jpg',
-    featuredTreasuresSummary: ['National Treasure Katana Mikazuki Munechika', 'Haniwa Warrior in Armor', 'Pine Trees folding screens (Hasegawa Tohaku)', 'The Great Wave at Kanagawa print']
-  },
-  {
+    portalUrl: 'https://colbase.nich.go.jp/organizations/1',
+    shortDesc: 'Japan’s oldest and largest national museum, steward of over 100 designated National Treasures.',
+    fullDesc: 'Established in 1872 in Tokyo’s Ueno Park, the Tokyo National Museum safeguards Jōmon pottery, Haniwa funerary figures, samurai swords and armor, Kano-school folding screens, and ukiyo-e woodblock prints.',
+    fallbackHighlights: ['Japanese Swords & Armor', 'Kano Folding Screens', 'Ukiyo-e Prints', 'Haniwa Terracotta']
+  }),
+  withCovers({
     slug: 'kyoto-national-museum',
     name: 'Kyoto National Museum',
     country: 'Japan',
     city: 'Kyoto',
     estYear: 1897,
-    shortDesc: 'Premier cultural center in Japan’s historic capital focusing on pre-modern Japanese art and temple treasures.',
-    fullDesc: 'Established in the Meiji period, the Kyoto National Museum preserves invaluable Buddhist sculptures, lacquerware, handscrolls, and calligraphy deposited by Kyoto’s historic Shinto shrines and Zen temples.',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/c/ca/260214_Kyoto_National_Museum_Kyoto_Japan04bs4.jpg',
-    bannerImage: 'https://upload.wikimedia.org/wikipedia/commons/c/ca/260214_Kyoto_National_Museum_Kyoto_Japan04bs4.jpg',
-    featuredTreasuresSummary: ['Wind God and Thunder God Screens (Tawaraya Sotatsu)', 'Heike Nokyo Sacred Sutras', 'Kamakura Period Dainichi Nyorai Bronze', 'Gilded Maki-e Lacquer Box']
-  }
+    portalUrl: 'https://www.kyohaku.go.jp/eng/collection/',
+    shortDesc: 'Imperial capital treasure house dedicated to pre-modern Japanese Buddhist art, calligraphy, and ceramics.',
+    fullDesc: 'Opened in 1897 in Japan’s ancient capital, the Kyoto National Museum preserves sacred sutras, Heian and Kamakura wood sculptures, lacquerware, and tea-ceremony ceramics from Kyoto’s historic temples.',
+    fallbackHighlights: ['Heian Buddhist Sutras', 'Kamakura Wood Sculpture', 'Maki-e Lacquerware', 'Kyoto Tea Ceramics']
+  }),
+  withCovers({
+    slug: 'nara-national-museum',
+    name: 'Nara National Museum',
+    country: 'Japan',
+    city: 'Nara',
+    estYear: 1895,
+    portalUrl: 'https://www.narahaku.go.jp/english/',
+    shortDesc: 'Premier museum of Japanese Buddhist sculpture, temple metalwork, and ancient Silk Road ritual objects.',
+    fullDesc: 'Located in Nara Park beside Todai-ji and Kasuga Taisha, the Nara National Museum houses Japan’s supreme holdings of early gilt-bronze bodhisattvas, temple bells, mandala paintings, and sacred relics.',
+    fallbackHighlights: ['Asuka Gilt-Bronze Statues', 'Temple Ritual Metalwork', 'Buddhist Mandalas', 'Ancient Sutra Scrolls']
+  }),
+  withCovers({
+    slug: 'kyushu-national-museum',
+    name: 'Kyushu National Museum',
+    country: 'Japan',
+    city: 'Dazaifu',
+    estYear: 2005,
+    portalUrl: 'https://www.kyuhaku.jp/en/',
+    shortDesc: 'Dedicated to the formation of Japanese culture through centuries of Asian maritime cultural exchange.',
+    fullDesc: 'Set beside Dazaifu Tenmangu Shrine in Fukuoka Prefecture, Kyushu National Museum traces trade and cultural interchange across Japan, Korea, China, and Southeast Asia from prehistory through the Edo period.',
+    fallbackHighlights: ['Maritime Trade Ceramics', 'Yayoi Bronze Weapons', 'Edo Screens', 'Asian Calligraphy']
+  }),
+
+  // Taiwan (1 museum)
+  withCovers({
+    slug: 'national-palace-museum',
+    name: 'National Palace Museum',
+    country: 'Taiwan',
+    city: 'Taipei',
+    estYear: 1925,
+    portalUrl: 'https://theme.npm.edu.tw/opendata/',
+    shortDesc: 'Guardian of nearly 700,000 imperial Chinese bronzes, jades, ceramics, calligraphy, and court paintings.',
+    fullDesc: 'Tracing its imperial holdings from the Song, Yuan, Ming, and Qing courts, Taipei’s National Palace Museum preserves archaic Shang and Zhou ritual bronzes, Ru-ware imperial porcelain, jadeite carvings, and ink scrolls.',
+    fallbackHighlights: ['Shang Ritual Bronzes', 'Song Imperial Porcelain', 'Qing Court Jades', 'Classical Calligraphy']
+  }),
+
+  // Singapore (1 museum)
+  withCovers({
+    slug: 'asian-civilisations-museum',
+    name: 'Asian Civilisations Museum',
+    country: 'Singapore',
+    city: 'Singapore',
+    estYear: 1997,
+    portalUrl: 'https://www.roots.gov.sg/filter/collectionresearch?collection=Asian%20Civilisations%20Museum',
+    shortDesc: 'Singapore’s flagship museum exploring the ancestral trade and artistic heritage of Asia.',
+    fullDesc: 'Located along the Singapore River, the Asian Civilisations Museum exhibits Tang shipwreck ceramics, Javanese gold ornaments, Chinese export porcelain, and religious art from across maritime Asia.',
+    fallbackHighlights: ['Maritime Trade Ceramics', 'Southeast Asian Gold', 'Peranakan Textiles', 'Buddhist Bronzes']
+  }),
+
+  // Qatar (1 museum)
+  withCovers({
+    slug: 'museum-of-islamic-art-doha',
+    name: 'Museum of Islamic Art',
+    country: 'Qatar',
+    city: 'Doha',
+    estYear: 2008,
+    portalUrl: 'https://mia.org.qa/en/about-us/collection/highlights/',
+    shortDesc: 'I. M. Pei’s waterfront architectural icon showcasing 1,400 years of masterworks from across the Islamic world.',
+    fullDesc: 'Situated on Doha’s Corniche, the Museum of Islamic Art safeguards rare Mamluk enamelled mosque lamps, Abbasid lustreware, Safavid silk carpets, Ottoman armor, and illuminated Qur’an manuscripts.',
+    fallbackHighlights: ['Ottoman Cavalry Armour', 'Mamluk Mosque Lamps', 'Safavid Silk Carpets', 'Carved Jade Vessels']
+  }),
+
+  // New Zealand (1 museum)
+  withCovers({
+    slug: 'te-papa-tongarewa',
+    name: 'Museum of New Zealand Te Papa Tongarewa',
+    country: 'New Zealand',
+    city: 'Wellington',
+    estYear: 1865,
+    portalUrl: 'https://collections.tepapa.govt.nz/',
+    shortDesc: 'New Zealand’s national museum, steward of Taonga Māori carvings, Pacific heritage, and colonial history.',
+    fullDesc: 'Originating with the Colonial Museum in 1865, Te Papa Tongarewa preserves ancestral Taonga Māori pounamu ornaments, woven cloaks, Polynesian voyaging artifacts, and historical Pacific artworks.',
+    fallbackHighlights: ['Taonga Māori Pounamu', 'Pacific Cultural Carvings', '19th c. Historical Relics', 'Polynesian Textiles']
+  }),
+
+  // Australia (1 museum)
+  withCovers({
+    slug: 'national-museum-of-australia',
+    name: 'National Museum of Australia',
+    country: 'Australia',
+    city: 'Canberra',
+    estYear: 1980,
+    portalUrl: 'https://collectionsearch.nma.gov.au/',
+    shortDesc: 'Australia’s premier institution for social history, colonial-era relics, and Indigenous cultural objects.',
+    fullDesc: 'Located on Acton Peninsula in Canberra, the National Museum of Australia preserves colonial gold-rush regalia, 19th-century maritime and agricultural instruments, and historic First Nations artifacts.',
+    fallbackHighlights: ['Gold-Rush Regalia', '19th c. Colonial Relics', 'Historic Medals & Silver', 'Maritime Instruments']
+  })
 ];
 
 export const COUNTRIES = [
   'All Countries',
-  'India',
+  'United States',
   'United Kingdom',
-  'Egypt',
   'France',
-  'Italy',
-  'Spain',
   'Netherlands',
+  'Denmark',
   'Germany',
   'Austria',
-  'United States',
   'Greece',
-  'China',
-  'Japan'
+  'Japan',
+  'Taiwan',
+  'Singapore',
+  'Qatar',
+  'New Zealand',
+  'Australia'
 ] as const;

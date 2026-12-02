@@ -1,0 +1,322 @@
+{
+  "the-metropolitan-museum-of-art": {
+    "coverImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-42549-001.jpg",
+    "bannerImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-42549-001.jpg",
+    "featuredTreasuresSummary": [
+      "Wheat Field with Cypresses",
+      "The Temple of Dendur",
+      "The Death of Socrates",
+      "Venice, from the Porch of Madonna della Salute"
+    ]
+  },
+  "national-gallery-of-art": {
+    "coverImage": "https://api.nga.gov/iiif/4823046d-8c2c-4ae0-bc6f-c9fcae27ff2b/full/!800,800/0/default.jpg",
+    "bannerImage": "https://api.nga.gov/iiif/4823046d-8c2c-4ae0-bc6f-c9fcae27ff2b/full/!800,800/0/default.jpg",
+    "featuredTreasuresSummary": [
+      "Claudia Quinta",
+      "The Crucifixion with the Virgin, Saint John, Saint Jerome, and Saint Mary Magdalene [left panel]",
+      "Portrait of a Lady",
+      "Portrait of a Gentleman"
+    ]
+  },
+  "cleveland-museum-of-art": {
+    "coverImage": "https://openaccess-cdn.clevelandart.org/1915.534/1915.534_web.jpg",
+    "bannerImage": "https://openaccess-cdn.clevelandart.org/1915.534/1915.534_web.jpg",
+    "featuredTreasuresSummary": [
+      "Nathaniel Hurd",
+      "Portrait of Dora Wheeler",
+      "Stag at Sharkey's",
+      "The Biglin Brothers Turning the Stake"
+    ]
+  },
+  "j-paul-getty-museum": {
+    "coverImage": "https://media.getty.edu/iiif/image/f74c2a18-9ccf-4a24-bad2-ab7a7ed355c9/full/900,/0/default.jpg",
+    "bannerImage": "https://media.getty.edu/iiif/image/f74c2a18-9ccf-4a24-bad2-ab7a7ed355c9/full/900,/0/default.jpg",
+    "featuredTreasuresSummary": [
+      "Daedalus, or, The Causes and Principles of the Excellence of Greek Sculpture.",
+      "African Negro Sculpture. Photographed By Charles Sheeler. With A Preface By Marius de Zayas.",
+      "[Relief sculpture]",
+      "[Equestrian sculpture]"
+    ]
+  },
+  "minneapolis-institute-of-art": {
+    "coverImage": "https://1.api.artsmia.org/3520.jpg",
+    "bannerImage": "https://1.api.artsmia.org/3520.jpg",
+    "featuredTreasuresSummary": [
+      "The Doryphoros (after Polykleitos)",
+      "Portrait of Lucia Wijbrants",
+      "Olive Trees",
+      "Water pitcher"
+    ]
+  },
+  "smithsonian-asian-art": {
+    "coverImage": "https://ids.si.edu/ids/deliveryService?id=FS-8004_11",
+    "bannerImage": "https://ids.si.edu/ids/deliveryService?id=FS-8004_11",
+    "featuredTreasuresSummary": [
+      "Head of a bodhisattva",
+      "Spoon",
+      "Two magpies under an orchid cliff",
+      "Chrysanthemums painted on a pair of wooden doors"
+    ]
+  },
+  "smithsonian-american-art": {
+    "coverImage": "https://ids.si.edu/ids/deliveryService?id=SAAM-1929.8.175.19_1",
+    "bannerImage": "https://ids.si.edu/ids/deliveryService?id=SAAM-1929.8.175.19_1",
+    "featuredTreasuresSummary": [
+      "Necklace",
+      "Hooded Warblers, study for book Concealing Coloration in the Animal Kingdom",
+      "Untitled from \"Atlantic and Great Western Railway\" Plate 43",
+      "Rhine at the Lurlei"
+    ]
+  },
+  "cooper-hewitt-smithsonian": {
+    "coverImage": "https://ids.si.edu/ids/deliveryService?id=CHSDM-181779_01-000003",
+    "bannerImage": "https://ids.si.edu/ids/deliveryService?id=CHSDM-181779_01-000003",
+    "featuredTreasuresSummary": [
+      "Sketchbook Page",
+      "Handscreen",
+      "Decorative door boss and nail",
+      "Bound print"
+    ]
+  },
+  "smithsonian-american-history": {
+    "coverImage": "https://ids.si.edu/ids/deliveryService?id=NMAH-2003-25001-000001",
+    "bannerImage": "https://ids.si.edu/ids/deliveryService?id=NMAH-2003-25001-000001",
+    "featuredTreasuresSummary": [
+      "Reverie",
+      "Designating Flag, 2nd Division, 20th Army Corps",
+      "Waterfront, Old Harbor, Marseille",
+      "Designating Flag, 4th Brigade, 2nd Division, 19th Army Corps"
+    ]
+  },
+  "victoria-and-albert-museum": {
+    "coverImage": "https://framemark.vam.ac.uk/iiif/image/2010EH9313/full/!800,800/0/default.jpg",
+    "bannerImage": "https://framemark.vam.ac.uk/iiif/image/2010EH9313/full/!800,800/0/default.jpg",
+    "featuredTreasuresSummary": [
+      "Drawing",
+      "Leaf for the feast of the Assumption from a Missal",
+      "Leaf for the feast of the Annunciation from a Missal",
+      "Leaf for the feast of the Ascension from a Missal"
+    ]
+  },
+  "national-gallery-london": {
+    "coverImage": "https://www.nationalgallery.org.uk/server.iip?IIIF=/fronts/N-1375-00-000075-XL-PYR.tif/full/!800,800/0/default.jpg",
+    "bannerImage": "https://www.nationalgallery.org.uk/server.iip?IIIF=/fronts/N-1375-00-000075-XL-PYR.tif/full/!800,800/0/default.jpg",
+    "featuredTreasuresSummary": [
+      "Christ in the House of Martha and Mary",
+      "Cornard Wood, near Sudbury, Suffolk",
+      "Still Life with Oranges and Walnuts",
+      "The Supper at Emmaus"
+    ]
+  },
+  "fitzwilliam-museum": {
+    "coverImage": "https://api.fitz.ms/iipsrv/iipsrv.fcgi?FIF=/portfolio/F25982D9_7CB9_CFFF_028E_8BBFC531887C/521/581/P_127_1950_25__mas.ptif&wid=800&cvt=jpeg",
+    "bannerImage": "https://api.fitz.ms/iipsrv/iipsrv.fcgi?FIF=/portfolio/F25982D9_7CB9_CFFF_028E_8BBFC531887C/521/581/P_127_1950_25__mas.ptif&wid=800&cvt=jpeg",
+    "featuredTreasuresSummary": [
+      "Famine",
+      "denarius",
+      "Sestertius of Caligula, Rome, AD 40-41.",
+      "quarter dinar"
+    ]
+  },
+  "louvre-museum": {
+    "coverImage": "https://collections.louvre.fr/media/cache/large/0000000021/0000000780/0000580646_OG.JPG",
+    "bannerImage": "https://collections.louvre.fr/media/cache/large/0000000021/0000000780/0000580646_OG.JPG",
+    "featuredTreasuresSummary": [
+      "figurine",
+      "lampe théière",
+      "lampe ovale à médaillon et anse",
+      "moule à lampe ; fragment"
+    ]
+  },
+  "rijksmuseum": {
+    "coverImage": "https://iiif.micr.io/mPymb/full/900,/0/default.jpg",
+    "bannerImage": "https://iiif.micr.io/mPymb/full/900,/0/default.jpg",
+    "featuredTreasuresSummary": [
+      "Misty Sea",
+      "Cat at Play",
+      "Fishing Pinks in Breaking Waves",
+      "Portraits of Surinamese Girls"
+    ]
+  },
+  "statens-museum-for-kunst": {
+    "coverImage": "https://iip-thumb.smk.dk/iiif/jp2/qz20sx771_kks5261.tif.jp2/full/!1024,/0/default.jpg",
+    "bannerImage": "https://iip-thumb.smk.dk/iiif/jp2/qz20sx771_kks5261.tif.jp2/full/!1024,/0/default.jpg",
+    "featuredTreasuresSummary": [
+      "Augustus og den tiburtinske sibylle",
+      "Peters og Paulus' martyrium",
+      "\"Pan\" og \"Apollon og Marsyas\"",
+      "Fortællingen om Akigssiak: Sælhundeboldspillet, hvor bedstefaderen overvindes"
+    ]
+  },
+  "pergamon-museum": {
+    "coverImage": "https://id.smb.museum/digital-asset/4989263",
+    "bannerImage": "https://id.smb.museum/digital-asset/4989263",
+    "featuredTreasuresSummary": [
+      "Gott mit erhobenem Arm",
+      "Kleiner Topf mit Tülle und Knickwandung",
+      "Statuette einer sitzenden Göttin",
+      "Statuette des Ur-ningirsu von Lagaš"
+    ]
+  },
+  "neues-museum-berlin": {
+    "coverImage": "https://id.smb.museum/digital-asset/5635150",
+    "bannerImage": "https://id.smb.museum/digital-asset/5635150",
+    "featuredTreasuresSummary": [
+      "Gemälde \"Generalleutnant Minutoli in der Oase Siwah\" mit Monogramm L. F. (Louis Faur)",
+      "Textilpuppe mit Goldschmuck",
+      "Mumie eines Mädchens (\"Tochter der Aline\") mit Mumienmaske",
+      "Mumienporträt einer Frau mit Goldohrringen und Lunula/Mondsichel-Anhänger"
+    ]
+  },
+  "bode-museum-berlin": {
+    "coverImage": "https://smb.museum-digital.de/data/smb/resources/images/201808/200w_05214902520.jpg",
+    "bannerImage": "https://smb.museum-digital.de/data/smb/resources/images/201808/200w_05214902520.jpg",
+    "featuredTreasuresSummary": [
+      "Anastasis",
+      "Heilige Dorothea",
+      "Heiliger Georg und Apostel Bartholomäus",
+      "Joseph aus der Darstellung der Heiligen Familie"
+    ]
+  },
+  "gemaeldegalerie-berlin": {
+    "coverImage": "https://id.smb.museum/digital-asset/4995827",
+    "bannerImage": "https://id.smb.museum/digital-asset/4995827",
+    "featuredTreasuresSummary": [
+      "Die Anbetung der Könige (The worship of the Kings)",
+      "Stillleben mit Fruchtkorb (Still life with a fruit basket)",
+      "Die Anbetung des mystischen Lammes / Kopie Genter Altar (The Worship of the Mystic Lamb (Copy of the Ghent Altarpiece))",
+      "Geschichte Hiobs: Der erkrankte Hiob im Freien (Job Story: The Sick Job Outdoors)"
+    ]
+  },
+  "muenzkabinett-berlin": {
+    "coverImage": "https://smb.museum-digital.de/data/smb/resources/images/202211/200w_vs_org-6386da34ec0b2.jpg",
+    "bannerImage": "https://smb.museum-digital.de/data/smb/resources/images/202211/200w_vs_org-6386da34ec0b2.jpg",
+    "featuredTreasuresSummary": [
+      "Pastorini, Pastorino de (?): Maria Cardona",
+      "Morin, Georges: Lebensalter",
+      "Benter, Lotte: Mein guter Kamerad",
+      "Charpentier, Alexandre: Gesellschaft der Freunde der französischen Medaille"
+    ]
+  },
+  "museum-fuer-asiatische-kunst": {
+    "coverImage": "https://id.smb.museum/digital-asset/4978076",
+    "bannerImage": "https://id.smb.museum/digital-asset/4978076",
+    "featuredTreasuresSummary": [
+      "Fußschale mit stufenförmigem Deckel",
+      "Krishnas Liebesspiel",
+      "Deckeldose mit stufenförmigem Aufsatz",
+      "Jagdszene"
+    ]
+  },
+  "kunsthistorisches-museum": {
+    "coverImage": "https://www.khm.at/pics/100/GG_7719x.jpg",
+    "bannerImage": "https://www.khm.at/pics/100/GG_7719x.jpg",
+    "featuredTreasuresSummary": [
+      "Bildnis eines jungen Mannes",
+      "Drei Brustschließen für die Pluvialen des Messornats",
+      "Das Szepter",
+      "Militärverdienstkreuz in Brillanten"
+    ]
+  },
+  "national-archaeological-museum-athens": {
+    "coverImage": "https://www.namuseum.gr/wp-content/uploads/2018/10/5853-IMG_1831_grid.jpg",
+    "bannerImage": "https://www.namuseum.gr/wp-content/uploads/2018/10/5853-IMG_1831_grid.jpg",
+    "featuredTreasuresSummary": [
+      "Clay depas amphikypellon from Troy.",
+      "The ''Thinker''",
+      "''The Nurse''",
+      "Bronze and gold jewellery worn by the buried woman in grave 25 of the Sesklo cemetery"
+    ]
+  },
+  "tokyo-national-museum": {
+    "coverImage": "https://colbase.nich.go.jp/media/tnm/QA-452/image/slideshow_s/QA-452_L0196685.jpg",
+    "bannerImage": "https://colbase.nich.go.jp/media/tnm/QA-452/image/slideshow_s/QA-452_L0196685.jpg",
+    "featuredTreasuresSummary": [
+      "歴代大仏師譜",
+      "淡縹地平絹幡足残欠",
+      "五彩花蝶文皿",
+      "海苔取、茶筅売り、田植え"
+    ]
+  },
+  "kyoto-national-museum": {
+    "coverImage": "https://colbase.nich.go.jp/media/kyohaku/H%E4%B9%9942/image/slideshow_s/37729_difile1-L.jpg",
+    "bannerImage": "https://colbase.nich.go.jp/media/kyohaku/H%E4%B9%9942/image/slideshow_s/37729_difile1-L.jpg",
+    "featuredTreasuresSummary": [
+      "蛤形合子",
+      "岳陽楼図",
+      "柿本人麿像",
+      "刀 折返銘正恒"
+    ]
+  },
+  "nara-national-museum": {
+    "coverImage": "https://colbase.nich.go.jp/media/narahaku/759-7/image/slideshow_s/H023880.jpg",
+    "bannerImage": "https://colbase.nich.go.jp/media/narahaku/759-7/image/slideshow_s/H023880.jpg",
+    "featuredTreasuresSummary": [
+      "金光明最勝王経 巻第七（国分寺経）",
+      "錞于",
+      "独鈷形橛",
+      "羽柴秀長都状"
+    ]
+  },
+  "kyushu-national-museum": {
+    "coverImage": "https://colbase.nich.go.jp/media/kyuhaku/YG34/image/slideshow_s/114472.LL.jpg",
+    "bannerImage": "https://colbase.nich.go.jp/media/kyuhaku/YG34/image/slideshow_s/114472.LL.jpg",
+    "featuredTreasuresSummary": [
+      "染付富士山図皿",
+      "輪口羽釜",
+      "霰真形釜",
+      "竹図屏風"
+    ]
+  },
+  "national-palace-museum": {
+    "coverImage": "https://digitalarchive.npm.gov.tw/opendata/Image/GetImage?imageId=334919&randomCode=15078280",
+    "bannerImage": "https://digitalarchive.npm.gov.tw/opendata/Image/GetImage?imageId=334919&randomCode=15078280",
+    "featuredTreasuresSummary": [
+      "「臨池真賞」墨",
+      "「寶恩堂藏墨」黑漆盒",
+      "錦袱",
+      "「大壑五山」圓墨"
+    ]
+  },
+  "asian-civilisations-museum": {
+    "coverImage": "https://www.roots.gov.sg/api/media/ccc8985d-fca3-4f02-bf71-fe2e8aec928b/1128916.jpg",
+    "bannerImage": "https://www.roots.gov.sg/api/media/ccc8985d-fca3-4f02-bf71-fe2e8aec928b/1128916.jpg",
+    "featuredTreasuresSummary": [
+      "Lustre tile",
+      "Peach-shaped water vessel",
+      "Fukusa with fisherman",
+      "Teacup"
+    ]
+  },
+  "museum-of-islamic-art-doha": {
+    "coverImage": "https://static.qm.org.qa/media/images/mia-object-AA.39-A.befba92d.fill-510x287.jpg",
+    "bannerImage": "https://static.qm.org.qa/media/images/mia-object-AA.39-A.befba92d.fill-510x287.jpg",
+    "featuredTreasuresSummary": [
+      "Cavalry armour",
+      "The ‘Goupil’ Mughal Saf",
+      "‘Cavour’ vase",
+      "Mosque lamp"
+    ]
+  },
+  "te-papa-tongarewa": {
+    "coverImage": "https://media.tepapa.govt.nz/collection/1001443/preview",
+    "bannerImage": "https://media.tepapa.govt.nz/collection/1001443/preview",
+    "featuredTreasuresSummary": [
+      "Ship's telegraph from SS Ventnor",
+      "Te Pahi Medal",
+      "Gordon Highlanders uniform",
+      "Apron"
+    ]
+  },
+  "national-museum-of-australia": {
+    "coverImage": "https://collectionsearch.nma.gov.au/nmacs-image-download/prodderiv3/nma-169014499-004-wm-vs1_o3.jpg",
+    "bannerImage": "https://collectionsearch.nma.gov.au/nmacs-image-download/prodderiv3/nma-169014499-004-wm-vs1_o3.jpg",
+    "featuredTreasuresSummary": [
+      "Gold segmented bracelet with thirteen nuggets",
+      "Gold brooch with digger's tools",
+      "Gold pocket watch presented to William Faithfull by Joseph Foveaux in 1801",
+      "Gold, amethyst and pearl openwork brooch with lyrebird"
+    ]
+  }
+}

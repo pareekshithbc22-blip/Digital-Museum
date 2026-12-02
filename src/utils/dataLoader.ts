@@ -24,29 +24,24 @@ export function sanitizeFrontendText(raw: string | undefined): string {
     .replace(/&mdash;/g, '—')
     .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
     .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCharCode(parseInt(code, 16)));
-  str = str.replace(/^File:\s*/i, '');
-  str = str.replace(/\.(jpe?g|png|gif|webp|svg|tif|tiff|djvu)$/i, '');
   str = str.replace(/_/g, ' ');
-  if (!/\d+-\d+/.test(str)) {
-    str = str.replace(/([a-zA-Z])-([a-zA-Z])/g, '$1 $2');
-  }
   return str.replace(/\s+/g, ' ').trim();
 }
 
-// Get optimized fast thumbnail URL
+// Get fast official thumbnail URL
 export function getArtifactThumbnail(artifact: Artifact): string {
   if (artifact.thumbnailUrl) return artifact.thumbnailUrl;
-  const url = (artifact.imageUrl || '').split('?')[0];
+  const url = artifact.imageUrl || '';
   if (url.includes('framemark.vam.ac.uk')) {
-    return url.replace('!800,800', '!600,600');
+    return url.replace('!800,800', '!500,500');
   }
-  if (url.includes('upload.wikimedia.org') || url.includes('commons.wikimedia.org')) {
-    const filename = url.split('/').pop();
-    if (filename) {
-      return `https://commons.wikimedia.org/wiki/Special:FilePath/${filename}?width=600`;
-    }
+  if (url.includes('api.nga.gov/iiif')) {
+    return url.replace('!800,800', '!450,450');
   }
-  return artifact.imageUrl;
+  if (url.includes('iiif.micr.io')) {
+    return url.replace('/full/900,/', '/full/500,/');
+  }
+  return url;
 }
 
 // Helper: deduplicate artifacts strictly by normalized title, imageUrl, and id
@@ -59,6 +54,7 @@ export function deduplicateArtifacts(items: Artifact[]): Artifact[] {
   for (const item of items) {
     if (!item.id || seenIds.has(item.id)) continue;
     if (!item.imageUrl || seenImages.has(item.imageUrl)) continue;
+    if (/wikimedia\.org|wikipedia\.org/i.test(item.imageUrl)) continue;
     const cleanTitle = sanitizeFrontendText(item.title);
     const normTitle = cleanTitle.toLowerCase();
     if (!normTitle || seenTitles.has(normTitle)) continue;
@@ -81,22 +77,22 @@ export function deduplicateArtifacts(items: Artifact[]): Artifact[] {
 }
 
 export function getAllMuseums(): (Museum & { artifactCount: number })[] {
-  return MUSEUMS.map(m => {
-    const summaryMatch = artifactsSummary.museums.find(sm => sm.slug === m.slug);
+  return MUSEUMS.map((m) => {
+    const summaryMatch = artifactsSummary.museums.find((sm) => sm.slug === m.slug);
     return {
       ...m,
-      artifactCount: summaryMatch ? (summaryMatch as any).count || (summaryMatch as any).artifactCount || 500 : 500
+      artifactCount: summaryMatch ? (summaryMatch as any).count ?? (summaryMatch as any).artifactCount ?? 0 : 0
     };
   });
 }
 
 export function getMuseumBySlug(slug: string): (Museum & { artifactCount: number }) | undefined {
-  const m = MUSEUMS.find(item => item.slug === slug);
+  const m = MUSEUMS.find((item) => item.slug === slug);
   if (!m) return undefined;
-  const summaryMatch = artifactsSummary.museums.find(sm => sm.slug === m.slug);
+  const summaryMatch = artifactsSummary.museums.find((sm) => sm.slug === m.slug);
   return {
     ...m,
-    artifactCount: summaryMatch ? (summaryMatch as any).count || (summaryMatch as any).artifactCount || 500 : 500
+    artifactCount: summaryMatch ? (summaryMatch as any).count ?? (summaryMatch as any).artifactCount ?? 0 : 0
   };
 }
 
@@ -105,53 +101,43 @@ export async function fetchMuseumArtifacts(slug: string): Promise<Artifact[]> {
     return artifactCache[slug];
   }
 
-  // Try public/data/museums/{slug}.json first, then fallback to public/data/artifacts/{slug}.json
-  const candidateUrls = [
-    `/data/museums/${slug}.json`,
-    `/data/artifacts/${slug}.json`
-  ];
-
-  for (const url of candidateUrls) {
-    try {
-      const response = await fetch(url);
-      if (response.ok) {
-        const data: Artifact[] = await response.json();
-        const cleanData = deduplicateArtifacts(data);
-        artifactCache[slug] = cleanData;
-        return cleanData;
-      }
-    } catch (err) {
-      // Continue to next candidate
+  try {
+    const response = await fetch(`/data/museums/${slug}.json`);
+    if (response.ok) {
+      const data: Artifact[] = await response.json();
+      const cleanData = deduplicateArtifacts(data);
+      artifactCache[slug] = cleanData;
+      return cleanData;
     }
+  } catch {
+    // ignore fetch error
   }
 
-  console.error(`Unable to load artifacts for museum ${slug} from any public endpoint.`);
+  console.error(`Unable to load artifacts for museum ${slug}.`);
   return [];
 }
 
 export async function fetchArtifactById(id: string): Promise<{ artifact: Artifact; museum: Museum } | undefined> {
-  // Find which museum owns this artifact by slug prefix match
-  const matchedMuseum = MUSEUMS.find(m => id.startsWith(m.slug));
+  const matchedMuseum = MUSEUMS.find((m) => id.startsWith(m.slug + '-'));
   const slug = matchedMuseum?.slug;
 
   if (slug) {
     const museum = getMuseumBySlug(slug);
     if (museum) {
       const items = await fetchMuseumArtifacts(slug);
-      const found = items.find(a => a.id === id);
+      const found = items.find((a) => a.id === id);
       if (found) {
         return { artifact: found, museum };
       }
     }
   }
 
-  // Fallback: search loaded caches or all museums
   for (const m of MUSEUMS) {
     const items = await fetchMuseumArtifacts(m.slug);
-    const found = items.find(a => a.id === id);
+    const found = items.find((a) => a.id === id);
     if (found) {
       const museum = getMuseumBySlug(m.slug) || m;
-      return { artifact: found, museum: museum as (Museum & { artifactCount: number }) };
+      return { artifact: found, museum: museum as Museum & { artifactCount: number } };
     }
   }
 

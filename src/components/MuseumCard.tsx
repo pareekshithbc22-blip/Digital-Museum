@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Museum } from '../types';
-import { MapPin, ArrowUpRight, Sparkles } from 'lucide-react';
+import { MapPin, ArrowUpRight, Sparkles, Landmark } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface MuseumCardProps {
@@ -10,7 +10,7 @@ interface MuseumCardProps {
 }
 
 export const MuseumCard: React.FC<MuseumCardProps> = ({ museum, index = 0 }) => {
-  const [imgSrc, setImgSrc] = useState(museum.coverImage);
+  const [imgFailed, setImgFailed] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
   return (
@@ -29,28 +29,33 @@ export const MuseumCard: React.FC<MuseumCardProps> = ({ museum, index = 0 }) => 
 
       {/* Top Image Banner */}
       <div className="relative h-60 sm:h-64 w-full overflow-hidden bg-obsidian-950">
-        {/* Shimmer skeleton while loading */}
-        {!isLoaded && (
+        {!isLoaded && !imgFailed && (
           <div className="absolute inset-0 bg-obsidian-900 animate-pulse flex items-center justify-center">
             <div className="w-8 h-8 rounded-full border border-gold/30 border-t-gold animate-spin" />
           </div>
         )}
 
-        <img
-          src={imgSrc}
-          alt={museum.name}
-          loading="lazy"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          onLoad={() => setIsLoaded(true)}
-          onError={() => {
-            setImgSrc('https://upload.wikimedia.org/wikipedia/commons/3/3a/British_Museum_from_NE_2.JPG');
-            setIsLoaded(true);
-          }}
-          className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-95 group-hover:brightness-105 ${
-            isLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
+        {imgFailed || !museum.coverImage ? (
+          <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-obsidian-900 via-obsidian-950 to-gold/10 text-gold/60 p-6 text-center">
+            <Landmark className="w-10 h-10 mb-2" />
+            <span className="font-serif text-sm text-ivory/80">{museum.name}</span>
+          </div>
+        ) : (
+          <img
+            src={museum.coverImage}
+            alt={museum.name}
+            loading="lazy"
+            decoding="async"
+            onLoad={() => setIsLoaded(true)}
+            onError={() => {
+              setImgFailed(true);
+              setIsLoaded(true);
+            }}
+            className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-95 group-hover:brightness-105 ${
+              isLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        )}
 
         {/* Gradient Scrim */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#12151C] via-[#12151C]/40 to-transparent" />
@@ -76,7 +81,6 @@ export const MuseumCard: React.FC<MuseumCardProps> = ({ museum, index = 0 }) => 
       {/* Card Content Body */}
       <div className="p-6 flex-1 flex flex-col justify-between">
         <div>
-          {/* Museum Name */}
           <h3 className="font-serif text-xl sm:text-2xl font-bold text-ivory group-hover:text-gold-light transition-colors leading-snug break-words mb-3">
             {museum.name}
           </h3>
@@ -85,8 +89,7 @@ export const MuseumCard: React.FC<MuseumCardProps> = ({ museum, index = 0 }) => 
             {museum.shortDesc}
           </p>
 
-          {/* Highlights Mini Pills */}
-          {museum.featuredTreasuresSummary && (
+          {museum.featuredTreasuresSummary && museum.featuredTreasuresSummary.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mb-6">
               {museum.featuredTreasuresSummary.slice(0, 2).map((item, idx) => (
                 <span
@@ -100,12 +103,12 @@ export const MuseumCard: React.FC<MuseumCardProps> = ({ museum, index = 0 }) => 
           )}
         </div>
 
-        {/* Bottom Bar: Exact Varied Count + Enter Button */}
+        {/* Bottom Bar: Exact Real Count + Enter Button */}
         <div className="pt-4 border-t border-gold/10 flex items-center justify-between mt-auto">
           <div className="flex flex-col">
-            <span className="text-[10px] text-ivory-dark uppercase tracking-widest font-medium">Curated Archive</span>
+            <span className="text-[10px] text-ivory-dark uppercase tracking-widest font-medium">Official Archive</span>
             <span className="text-sm font-semibold text-gold font-mono">
-              {museum.artifactCount ? `${museum.artifactCount.toLocaleString()} Artifacts` : '500+ Artifacts'}
+              {(museum.artifactCount ?? 0).toLocaleString()} Artifacts
             </span>
           </div>
 

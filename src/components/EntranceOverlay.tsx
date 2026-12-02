@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Landmark, Sparkles, ArrowRight } from 'lucide-react';
+import artifactsSummary from '../data/artifactsSummary.json';
 
 interface EntranceOverlayProps {
   onDismiss: () => void;
@@ -10,78 +11,107 @@ export const EntranceOverlay: React.FC<EntranceOverlayProps> = ({ onDismiss }) =
   const [isClosing, setIsClosing] = useState(false);
   const [isRendered, setIsRendered] = useState(true);
 
-  // Generate 24 floating golden dust particles with fixed random offsets
+  const totalMuseumsCount = artifactsSummary.totalMuseums || 32;
+  const totalArtifactsCount = artifactsSummary.totalArtifacts || 0;
+
+  // 36 floating warm golden dust particles drifting through the gallery entrance light
   const dustParticles = useMemo(() => {
-    return Array.from({ length: 24 }).map((_, i) => ({
+    return Array.from({ length: 36 }).map((_, i) => ({
       id: i,
-      x: (i * 17) % 100, // 0 to 100% width
-      y: (i * 23) % 100, // 0 to 100% height
-      size: (i % 3) + 2, // 2 to 4px
-      duration: 3 + (i % 4) * 0.8,
-      delay: (i % 5) * 0.4,
-      opacity: 0.3 + (i % 5) * 0.15
+      x: (i * 19 + 7) % 96 + 2,
+      y: (i * 29 + 11) % 92 + 4,
+      size: (i % 3) + 1.5,
+      duration: 3.4 + (i % 5) * 0.7,
+      delay: (i % 6) * 0.3,
+      opacity: 0.25 + (i % 5) * 0.14
     }));
   }, []);
 
   useEffect(() => {
-    // Auto transition smoothly after 2.8 seconds
     const timer = setTimeout(() => {
       triggerClose();
-    }, 2800);
-
+    }, 3000);
     return () => clearTimeout(timer);
   }, []);
 
   const triggerClose = () => {
     if (isClosing) return;
     setIsClosing(true);
-    // Golden gate split transition takes 850ms
     setTimeout(() => {
       setIsRendered(false);
       onDismiss();
-    }, 850);
+    }, 1050);
   };
 
   if (!isRendered) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden pointer-events-auto">
-      {/* 1. Left Golden Gate Door */}
+    <div
+      className="fixed inset-0 z-50 overflow-hidden pointer-events-auto"
+      style={{ perspective: '1600px' }}
+    >
+      {/* Warm Golden Gallery Light Flood Revealed as Double Doors Swing Open */}
       <motion.div
-        initial={{ x: 0 }}
-        animate={{ x: isClosing ? '-100%' : 0 }}
-        transition={{ duration: 0.85, ease: [0.65, 0, 0.35, 1] }}
-        className="absolute top-0 left-0 w-1/2 h-full bg-[#0B0D10] border-r border-gold/40 shadow-2xl z-20 flex flex-col justify-between"
+        initial={{ opacity: 0.25 }}
+        animate={{ opacity: isClosing ? 1 : 0.4 }}
+        transition={{ duration: 0.9, ease: 'easeOut' }}
+        className="absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,_rgba(244,213,128,0.34)_0%,_rgba(212,175,55,0.12)_38%,_rgba(11,13,16,0.92)_85%)] pointer-events-none"
+      />
+
+      {/* Left Grand Architectural Double Door (swings open outward cleanly, NO central solid gold bar) */}
+      <motion.div
+        initial={{ rotateY: 0, x: 0 }}
+        animate={{
+          rotateY: isClosing ? -72 : 0,
+          x: isClosing ? '-100%' : 0
+        }}
+        transition={{ duration: 1.0, ease: [0.65, 0, 0.35, 1] }}
+        style={{ transformOrigin: 'left center' }}
+        className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-[#07090C] via-[#0E1117] to-[#12161E] z-20 overflow-hidden shadow-[20px_0_60px_rgba(0,0,0,0.85)]"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian-950 to-[#0F1218] opacity-90" />
-        <div className="absolute top-0 right-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-gold to-transparent opacity-70" />
+        {/* Recessed Classical Architectural Door Coffer Moldings */}
+        <div className="absolute inset-6 sm:inset-12 border border-gold/15 rounded-sm pointer-events-none">
+          <div className="absolute inset-4 border border-gold/10 rounded-sm" />
+          <div className="absolute top-8 right-6 w-2.5 h-16 rounded-full border border-gold/30 bg-gradient-to-b from-gold/30 via-gold/15 to-gold/30 opacity-60 hidden sm:block" />
+        </div>
+        {/* Subtle Warm Inner Shadow Edge (replaces old vertical line) */}
+        <div className="absolute top-0 right-0 bottom-0 w-8 bg-gradient-to-l from-black/70 to-transparent pointer-events-none" />
       </motion.div>
 
-      {/* 2. Right Golden Gate Door */}
+      {/* Right Grand Architectural Double Door */}
       <motion.div
-        initial={{ x: 0 }}
-        animate={{ x: isClosing ? '100%' : 0 }}
-        transition={{ duration: 0.85, ease: [0.65, 0, 0.35, 1] }}
-        className="absolute top-0 right-0 w-1/2 h-full bg-[#0B0D10] border-l border-gold/40 shadow-2xl z-20 flex flex-col justify-between"
+        initial={{ rotateY: 0, x: 0 }}
+        animate={{
+          rotateY: isClosing ? 72 : 0,
+          x: isClosing ? '100%' : 0
+        }}
+        transition={{ duration: 1.0, ease: [0.65, 0, 0.35, 1] }}
+        style={{ transformOrigin: 'right center' }}
+        className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#07090C] via-[#0E1117] to-[#12161E] z-20 overflow-hidden shadow-[-20px_0_60px_rgba(0,0,0,0.85)]"
       >
-        <div className="absolute inset-0 bg-gradient-to-l from-obsidian via-obsidian-950 to-[#0F1218] opacity-90" />
-        <div className="absolute top-0 left-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-gold to-transparent opacity-70" />
+        {/* Recessed Classical Architectural Door Coffer Moldings */}
+        <div className="absolute inset-6 sm:inset-12 border border-gold/15 rounded-sm pointer-events-none">
+          <div className="absolute inset-4 border border-gold/10 rounded-sm" />
+          <div className="absolute top-8 left-6 w-2.5 h-16 rounded-full border border-gold/30 bg-gradient-to-b from-gold/30 via-gold/15 to-gold/30 opacity-60 hidden sm:block" />
+        </div>
+        <div className="absolute top-0 left-0 bottom-0 w-8 bg-gradient-to-r from-black/70 to-transparent pointer-events-none" />
       </motion.div>
 
-      {/* 3. Floating Golden Dust Particles Layer */}
-      <motion.div 
+      {/* Warm Ambient Golden Dust Particles Drifting in Gallery Light */}
+      <motion.div
         animate={{ opacity: isClosing ? 0 : 1 }}
-        transition={{ duration: 0.4 }}
+        transition={{ duration: 0.55 }}
         className="absolute inset-0 z-30 pointer-events-none"
       >
         {dustParticles.map((p) => (
           <motion.div
             key={p.id}
-            initial={{ y: `${p.y}%`, x: `${p.x}%`, opacity: p.opacity, scale: 0.8 }}
+            initial={{ y: `${p.y}%`, x: `${p.x}%`, opacity: p.opacity, scale: 0.7 }}
             animate={{
-              y: [`${p.y}%`, `${(p.y - 18 + 100) % 100}%`],
-              opacity: [p.opacity, p.opacity * 1.5, p.opacity * 0.5],
-              scale: [0.8, 1.2, 0.8]
+              y: [`${p.y}%`, `${(p.y - 16 + 100) % 100}%`],
+              x: [`${p.x}%`, `${(p.x + (p.id % 2 === 0 ? 3 : -3) + 100) % 100}%`],
+              opacity: [p.opacity, p.opacity * 1.7, p.opacity * 0.4],
+              scale: [0.7, 1.35, 0.7]
             }}
             transition={{
               duration: p.duration,
@@ -90,23 +120,22 @@ export const EntranceOverlay: React.FC<EntranceOverlayProps> = ({ onDismiss }) =
               delay: p.delay
             }}
             style={{ width: p.size, height: p.size }}
-            className="absolute rounded-full bg-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]"
+            className="absolute rounded-full bg-gold-light shadow-[0_0_10px_rgba(244,213,128,0.85)]"
           />
         ))}
       </motion.div>
 
-      {/* 4. Central Hero Emblem & Text Reveal Content */}
+      {/* Central Hero Emblem & Text Reveal */}
       <motion.div
         animate={{
           opacity: isClosing ? 0 : 1,
-          scale: isClosing ? 0.95 : 1
+          scale: isClosing ? 1.06 : 1
         }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
         className="relative z-30 flex items-center justify-center w-full h-full p-6 text-center"
       >
         <div className="max-w-2xl flex flex-col items-center">
-          
-          {/* Concentric Expanding Gold Rings Behind Emblem */}
+          {/* Concentric Expanding Gold Halo Rings Behind Crest */}
           <div className="relative flex items-center justify-center mb-8">
             <motion.div
               animate={{ scale: [1, 1.45, 1], opacity: [0.4, 0.1, 0.4] }}
@@ -137,7 +166,7 @@ export const EntranceOverlay: React.FC<EntranceOverlayProps> = ({ onDismiss }) =
             </motion.div>
           </div>
 
-          {/* Golden Reveal Headline with Shimmer Sweep */}
+          {/* Headline — Fixed Typo ("Welcome to The Digital Museum") */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -150,20 +179,20 @@ export const EntranceOverlay: React.FC<EntranceOverlayProps> = ({ onDismiss }) =
               <Sparkles className="w-3.5 h-3.5 text-gold animate-spin-slow" />
             </div>
 
-            {/* Title with Gold Shimmer Sweep */}
             <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-ivory">
-              Welcome to the <br />
+              Welcome to <br />
               <span className="italic font-normal bg-gradient-to-r from-ivory via-gold to-ivory bg-[length:200%_auto] bg-clip-text text-transparent animate-shimmer">
                 The Digital Museum
               </span>
             </h1>
 
             <p className="text-ivory-muted text-sm sm:text-base max-w-lg mx-auto leading-relaxed pt-2">
-              Human history. Without borders. Step inside 25 world-famous institutions and examine 14,000+ verified historical masterworks in high resolution.
+              Human history. Without borders. Step inside {totalMuseumsCount} world-famous institutions and examine{' '}
+              {totalArtifactsCount > 0 ? totalArtifactsCount.toLocaleString() : 'thousands of'} verified historical masterworks from official museum archives.
             </p>
           </motion.div>
 
-          {/* Enter Button & Golden Gate Trigger */}
+          {/* Enter Button */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -174,21 +203,20 @@ export const EntranceOverlay: React.FC<EntranceOverlayProps> = ({ onDismiss }) =
               onClick={triggerClose}
               className="group relative inline-flex items-center space-x-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-deep via-gold to-gold-warm text-obsidian-950 font-semibold text-sm tracking-widest uppercase shadow-gold-glow hover:shadow-gold-glow-lg transition-all transform hover:scale-105 active:scale-95 cursor-pointer"
             >
-              <span>Enter Gallery</span>
+              <span>Open Gallery Doors</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
 
-            {/* Auto-enter progress timer bar */}
             <div className="w-40 h-1 bg-obsidian-800 rounded-full overflow-hidden mt-3 border border-gold/20">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: '100%' }}
-                transition={{ duration: 2.8, ease: 'linear' }}
+                transition={{ duration: 3.0, ease: 'linear' }}
                 className="h-full bg-gold rounded-full"
               />
             </div>
             <span className="text-[11px] text-ivory-dim tracking-wider uppercase">
-              Auto-entering in 3s
+              Doors opening in 3s
             </span>
           </motion.div>
         </div>

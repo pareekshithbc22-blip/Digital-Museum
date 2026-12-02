@@ -1,217 +1,295 @@
 {
-  "totalMuseums": 30,
-  "totalArtifacts": 16533,
-  "generatedAt": "2026-11-28T13:10:23.466Z",
+  "generatedAt": "2026-12-02T15:40:39.714Z",
+  "totalMuseums": 32,
+  "totalArtifacts": 4585,
   "museums": [
     {
-      "slug": "national-museum-new-delhi",
-      "name": "National Museum, New Delhi",
-      "country": "India",
-      "city": "New Delhi",
-      "artifactCount": 580
-    },
-    {
-      "slug": "indian-museum-kolkata",
-      "name": "Indian Museum, Kolkata",
-      "country": "India",
-      "city": "Kolkata",
-      "artifactCount": 520
-    },
-    {
-      "slug": "salar-jung-museum",
-      "name": "Salar Jung Museum, Hyderabad",
-      "country": "India",
-      "city": "Hyderabad",
-      "artifactCount": 520
-    },
-    {
-      "slug": "csmvs-mumbai",
-      "name": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya (CSMVS)",
-      "country": "India",
-      "city": "Mumbai",
-      "artifactCount": 520
-    },
-    {
-      "slug": "government-museum-chennai",
-      "name": "Government Museum, Chennai",
-      "country": "India",
-      "city": "Chennai",
-      "artifactCount": 520
-    },
-    {
-      "slug": "british-museum",
-      "name": "British Museum",
-      "country": "United Kingdom",
-      "city": "London",
-      "artifactCount": 820
-    },
-    {
-      "slug": "tower-of-london",
-      "name": "Tower of London",
-      "country": "United Kingdom",
-      "city": "London",
-      "artifactCount": 520
-    },
-    {
-      "slug": "victoria-and-albert-museum",
-      "name": "Victoria and Albert Museum (V&A)",
-      "country": "United Kingdom",
-      "city": "London",
-      "artifactCount": 750
-    },
-    {
-      "slug": "national-gallery-london",
-      "name": "National Gallery, London",
-      "country": "United Kingdom",
-      "city": "London",
-      "artifactCount": 600
-    },
-    {
-      "slug": "ashmolean-museum",
-      "name": "Ashmolean Museum of Art and Archaeology",
-      "country": "United Kingdom",
-      "city": "Oxford",
-      "artifactCount": 520
-    },
-    {
-      "slug": "grand-egyptian-museum",
-      "name": "Grand Egyptian Museum",
-      "country": "Egypt",
-      "city": "Giza",
-      "artifactCount": 520
-    },
-    {
-      "slug": "egyptian-museum-cairo",
-      "name": "Egyptian Museum, Cairo",
-      "country": "Egypt",
-      "city": "Cairo",
-      "artifactCount": 520
-    },
-    {
-      "slug": "louvre-museum",
-      "name": "Louvre Museum",
-      "country": "France",
-      "city": "Paris",
-      "artifactCount": 520
-    },
-    {
-      "slug": "musee-d-orsay",
-      "name": "Musée d’Orsay",
-      "country": "France",
-      "city": "Paris",
-      "artifactCount": 520
-    },
-    {
-      "slug": "uffizi-gallery",
-      "name": "Uffizi Gallery",
-      "country": "Italy",
-      "city": "Florence",
-      "artifactCount": 520
-    },
-    {
-      "slug": "vatican-museums",
-      "name": "Vatican Museums",
-      "country": "Italy",
-      "city": "Vatican City / Rome",
-      "artifactCount": 650
-    },
-    {
-      "slug": "capitoline-museums",
-      "name": "Capitoline Museums",
-      "country": "Italy",
-      "city": "Rome",
-      "artifactCount": 520
-    },
-    {
-      "slug": "museo-del-prado",
-      "name": "Museo del Prado",
-      "country": "Spain",
-      "city": "Madrid",
-      "artifactCount": 520
-    },
-    {
-      "slug": "rijksmuseum",
-      "name": "Rijksmuseum, Amsterdam",
-      "country": "Netherlands",
-      "city": "Amsterdam",
-      "artifactCount": 520
-    },
-    {
-      "slug": "pergamon-museum",
-      "name": "Pergamon Museum",
-      "country": "Germany",
-      "city": "Berlin",
-      "artifactCount": 520
-    },
-    {
-      "slug": "kunsthistorisches-museum",
-      "name": "Kunsthistorisches Museum, Vienna",
-      "country": "Austria",
-      "city": "Vienna",
-      "artifactCount": 520
-    },
-    {
       "slug": "the-metropolitan-museum-of-art",
-      "name": "The Metropolitan Museum of Art (The Met)",
+      "name": "The Metropolitan Museum of Art",
       "country": "United States",
       "city": "New York",
-      "artifactCount": 520
+      "estYear": 1870,
+      "count": 118,
+      "artifactCount": 118
     },
     {
-      "slug": "national-gallery-of-art-dc",
+      "slug": "national-gallery-of-art",
       "name": "National Gallery of Art",
       "country": "United States",
-      "city": "Washington D.C.",
-      "artifactCount": 520
+      "city": "Washington, D.C.",
+      "estYear": 1937,
+      "count": 350,
+      "artifactCount": 350
     },
     {
       "slug": "cleveland-museum-of-art",
       "name": "The Cleveland Museum of Art",
       "country": "United States",
       "city": "Cleveland",
-      "artifactCount": 550
+      "estYear": 1913,
+      "count": 350,
+      "artifactCount": 350
     },
     {
-      "slug": "acropolis-museum",
-      "name": "Acropolis Museum",
-      "country": "Greece",
-      "city": "Athens",
-      "artifactCount": 520
+      "slug": "j-paul-getty-museum",
+      "name": "J. Paul Getty Museum",
+      "country": "United States",
+      "city": "Los Angeles",
+      "estYear": 1954,
+      "count": 150,
+      "artifactCount": 150
+    },
+    {
+      "slug": "minneapolis-institute-of-art",
+      "name": "Minneapolis Institute of Art (Mia)",
+      "country": "United States",
+      "city": "Minneapolis",
+      "estYear": 1883,
+      "count": 320,
+      "artifactCount": 320
+    },
+    {
+      "slug": "smithsonian-asian-art",
+      "name": "Smithsonian National Museum of Asian Art",
+      "country": "United States",
+      "city": "Washington, D.C.",
+      "estYear": 1923,
+      "count": 87,
+      "artifactCount": 87
+    },
+    {
+      "slug": "smithsonian-american-art",
+      "name": "Smithsonian American Art Museum",
+      "country": "United States",
+      "city": "Washington, D.C.",
+      "estYear": 1829,
+      "count": 170,
+      "artifactCount": 170
+    },
+    {
+      "slug": "cooper-hewitt-smithsonian",
+      "name": "Cooper Hewitt, Smithsonian Design Museum",
+      "country": "United States",
+      "city": "New York",
+      "estYear": 1897,
+      "count": 200,
+      "artifactCount": 200
+    },
+    {
+      "slug": "smithsonian-american-history",
+      "name": "Smithsonian National Museum of American History",
+      "country": "United States",
+      "city": "Washington, D.C.",
+      "estYear": 1964,
+      "count": 38,
+      "artifactCount": 38
+    },
+    {
+      "slug": "victoria-and-albert-museum",
+      "name": "Victoria and Albert Museum (V&A)",
+      "country": "United Kingdom",
+      "city": "London",
+      "estYear": 1852,
+      "count": 161,
+      "artifactCount": 161
+    },
+    {
+      "slug": "national-gallery-london",
+      "name": "The National Gallery",
+      "country": "United Kingdom",
+      "city": "London",
+      "estYear": 1824,
+      "count": 63,
+      "artifactCount": 63
+    },
+    {
+      "slug": "fitzwilliam-museum",
+      "name": "The Fitzwilliam Museum",
+      "country": "United Kingdom",
+      "city": "Cambridge",
+      "estYear": 1816,
+      "count": 320,
+      "artifactCount": 320
+    },
+    {
+      "slug": "louvre-museum",
+      "name": "Musée du Louvre",
+      "country": "France",
+      "city": "Paris",
+      "estYear": 1793,
+      "count": 150,
+      "artifactCount": 150
+    },
+    {
+      "slug": "rijksmuseum",
+      "name": "Rijksmuseum",
+      "country": "Netherlands",
+      "city": "Amsterdam",
+      "estYear": 1800,
+      "count": 150,
+      "artifactCount": 150
+    },
+    {
+      "slug": "statens-museum-for-kunst",
+      "name": "Statens Museum for Kunst (National Gallery of Denmark)",
+      "country": "Denmark",
+      "city": "Copenhagen",
+      "estYear": 1896,
+      "count": 300,
+      "artifactCount": 300
+    },
+    {
+      "slug": "pergamon-museum",
+      "name": "Pergamon Museum — Ancient Near East & Antiquities",
+      "country": "Germany",
+      "city": "Berlin",
+      "estYear": 1910,
+      "count": 16,
+      "artifactCount": 16
+    },
+    {
+      "slug": "neues-museum-berlin",
+      "name": "Neues Museum — Egyptian Museum Berlin",
+      "country": "Germany",
+      "city": "Berlin",
+      "estYear": 1855,
+      "count": 13,
+      "artifactCount": 13
+    },
+    {
+      "slug": "bode-museum-berlin",
+      "name": "Bode-Museum — Sculpture & Byzantine Art",
+      "country": "Germany",
+      "city": "Berlin",
+      "estYear": 1904,
+      "count": 23,
+      "artifactCount": 23
+    },
+    {
+      "slug": "gemaeldegalerie-berlin",
+      "name": "Gemäldegalerie Berlin",
+      "country": "Germany",
+      "city": "Berlin",
+      "estYear": 1830,
+      "count": 22,
+      "artifactCount": 22
+    },
+    {
+      "slug": "muenzkabinett-berlin",
+      "name": "Münzkabinett Berlin (Numismatic Cabinet)",
+      "country": "Germany",
+      "city": "Berlin",
+      "estYear": 1868,
+      "count": 23,
+      "artifactCount": 23
+    },
+    {
+      "slug": "museum-fuer-asiatische-kunst",
+      "name": "Museum für Asiatische Kunst (Berlin)",
+      "country": "Germany",
+      "city": "Berlin",
+      "estYear": 1906,
+      "count": 13,
+      "artifactCount": 13
+    },
+    {
+      "slug": "kunsthistorisches-museum",
+      "name": "Kunsthistorisches Museum Wien",
+      "country": "Austria",
+      "city": "Vienna",
+      "estYear": 1891,
+      "count": 41,
+      "artifactCount": 41
     },
     {
       "slug": "national-archaeological-museum-athens",
       "name": "National Archaeological Museum, Athens",
       "country": "Greece",
       "city": "Athens",
-      "artifactCount": 520
-    },
-    {
-      "slug": "palace-museum-beijing",
-      "name": "Palace Museum (Forbidden City)",
-      "country": "China",
-      "city": "Beijing",
-      "artifactCount": 542
-    },
-    {
-      "slug": "national-museum-of-china",
-      "name": "National Museum of China",
-      "country": "China",
-      "city": "Beijing",
-      "artifactCount": 520
+      "estYear": 1829,
+      "count": 299,
+      "artifactCount": 299
     },
     {
       "slug": "tokyo-national-museum",
       "name": "Tokyo National Museum",
       "country": "Japan",
       "city": "Tokyo",
-      "artifactCount": 601
+      "estYear": 1872,
+      "count": 280,
+      "artifactCount": 280
     },
     {
       "slug": "kyoto-national-museum",
       "name": "Kyoto National Museum",
       "country": "Japan",
       "city": "Kyoto",
-      "artifactCount": 520
+      "estYear": 1897,
+      "count": 230,
+      "artifactCount": 230
+    },
+    {
+      "slug": "nara-national-museum",
+      "name": "Nara National Museum",
+      "country": "Japan",
+      "city": "Nara",
+      "estYear": 1895,
+      "count": 220,
+      "artifactCount": 220
+    },
+    {
+      "slug": "kyushu-national-museum",
+      "name": "Kyushu National Museum",
+      "country": "Japan",
+      "city": "Dazaifu",
+      "estYear": 2005,
+      "count": 180,
+      "artifactCount": 180
+    },
+    {
+      "slug": "national-palace-museum",
+      "name": "National Palace Museum",
+      "country": "Taiwan",
+      "city": "Taipei",
+      "estYear": 1925,
+      "count": 12,
+      "artifactCount": 12
+    },
+    {
+      "slug": "asian-civilisations-museum",
+      "name": "Asian Civilisations Museum",
+      "country": "Singapore",
+      "city": "Singapore",
+      "estYear": 1997,
+      "count": 11,
+      "artifactCount": 11
+    },
+    {
+      "slug": "museum-of-islamic-art-doha",
+      "name": "Museum of Islamic Art",
+      "country": "Qatar",
+      "city": "Doha",
+      "estYear": 2008,
+      "count": 14,
+      "artifactCount": 14
+    },
+    {
+      "slug": "te-papa-tongarewa",
+      "name": "Museum of New Zealand Te Papa Tongarewa",
+      "country": "New Zealand",
+      "city": "Wellington",
+      "estYear": 1865,
+      "count": 180,
+      "artifactCount": 180
+    },
+    {
+      "slug": "national-museum-of-australia",
+      "name": "National Museum of Australia",
+      "country": "Australia",
+      "city": "Canberra",
+      "estYear": 1980,
+      "count": 81,
+      "artifactCount": 81
     }
   ]
 }

@@ -3,11 +3,10 @@ import { getAllMuseums } from '../utils/dataLoader';
 import { COUNTRIES } from '../data/museums';
 import { MuseumCard } from '../components/MuseumCard';
 import { FeaturedTreasuresStrip } from '../components/FeaturedTreasuresStrip';
-import { Search, Globe, Landmark, Layers, Compass, Sparkles, ChevronDown } from 'lucide-react';
+import { Search, Globe, Landmark, Layers, Sparkles, ChevronDown } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import artifactsSummary from '../data/artifactsSummary.json';
 
-// Animated Counter Component for Glassmorphic Stats
 const AnimatedCounter: React.FC<{ target: number; suffix?: string; duration?: number }> = ({ 
   target, 
   suffix = '', 
@@ -43,23 +42,6 @@ const AnimatedCounter: React.FC<{ target: number; suffix?: string; duration?: nu
   );
 };
 
-const COUNTRY_PILLS = [
-  'All Countries',
-  'India',
-  'United Kingdom',
-  'Egypt',
-  'France',
-  'Italy',
-  'Spain',
-  'Netherlands',
-  'Germany',
-  'Austria',
-  'United States',
-  'Greece',
-  'China',
-  'Japan'
-] as const;
-
 export const HomePage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCountry, setSelectedCountry] = useState<string>('All Countries');
@@ -70,14 +52,20 @@ export const HomePage: React.FC = () => {
 
   const allMuseums = useMemo(() => getAllMuseums(), []);
 
-  // Filter ONLY by Search bar and Country / Region on Home page
+  // Verified Hero backdrop from official Louvre archive (non-Wikimedia)
+  const heroBackdrop = useMemo(() => {
+    return allMuseums.find((m) => m.slug === 'louvre-museum')?.bannerImage ||
+      allMuseums[0]?.bannerImage ||
+      'https://collections.louvre.fr/media/cache/large/0000000021/0000062370/0000868046_OG.JPG';
+  }, [allMuseums]);
+
   const filteredMuseums = useMemo(() => {
-    return allMuseums.filter(museum => {
-      const matchesCountry = 
+    return allMuseums.filter((museum) => {
+      const matchesCountry =
         selectedCountry === 'All Countries' || museum.country === selectedCountry;
 
       const query = searchQuery.trim().toLowerCase();
-      const matchesQuery = 
+      const matchesQuery =
         !query ||
         museum.name.toLowerCase().includes(query) ||
         museum.city.toLowerCase().includes(query) ||
@@ -88,45 +76,40 @@ export const HomePage: React.FC = () => {
     });
   }, [allMuseums, selectedCountry, searchQuery]);
 
-  const totalMuseumsCount = allMuseums.length || 30;
-  const totalCountriesCount = 13;
-  const totalArtifactsCount = artifactsSummary.totalArtifacts || 16200;
+  const totalMuseumsCount = allMuseums.length || 32;
+  const totalCountriesCount = COUNTRIES.length - 1;
+  const totalArtifactsCount = artifactsSummary.totalArtifacts || 0;
 
   return (
     <div className="relative min-h-screen text-ivory">
-      {/* 0. Thin Golden Scroll-Progress Bar fixed at top of page */}
+      {/* Golden Scroll-Progress Bar fixed at top of page */}
       <motion.div 
         style={{ scaleX: scrollYProgress }} 
         className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-gold via-gold-light to-gold origin-left z-50 pointer-events-none shadow-[0_0_10px_rgba(212,175,55,0.7)]" 
       />
 
-      {/* Fixed Atmospheric Background Layer with subtle warm-gold ambient glow for scroll depth */}
+      {/* Fixed Atmospheric Background Layer */}
       <div 
         className="fixed inset-0 z-[-1] pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gold/10 via-[#0B0D10]/95 to-[#0B0D10]" 
       />
 
-      {/* 1. Hero Section: Full-bleed museum backdrop with visible classical architecture and scroll parallax */}
+      {/* 1. Hero Section */}
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-        {/* Scroll-Linked Parallax Background Image with Lightened Obsidian Gradient */}
         <motion.div 
           style={{ y: heroBgY, opacity: heroOpacity }}
           className="absolute inset-0 z-0"
         >
           <img
-            src="https://upload.wikimedia.org/wikipedia/commons/3/3a/British_Museum_from_NE_2.JPG"
-            alt="The Grand Museum Architecture"
-            className="w-full h-full object-cover object-center filter brightness-[0.45] contrast-115 scale-105"
+            src={heroBackdrop}
+            alt="The Digital Museum Masterwork Gallery"
+            className="w-full h-full object-cover object-center filter brightness-[0.42] contrast-115 scale-105"
           />
-          {/* Lighter gradient overlay so the magnificent museum columns and portico are clearly visible */}
-          <div className="absolute inset-0 bg-gradient-to-b from-obsidian-950/45 via-obsidian-950/60 to-obsidian" />
-          
-          {/* Subtle Warm-Gold Radial Ambient Glow behind Title */}
+          <div className="absolute inset-0 bg-gradient-to-b from-obsidian-950/50 via-obsidian-950/65 to-obsidian" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[550px] bg-gradient-radial from-gold/22 via-gold/6 to-transparent blur-3xl pointer-events-none" />
         </motion.div>
 
         {/* Hero Content */}
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center flex flex-col items-center">
-          {/* Eyebrow */}
           <motion.div 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -138,7 +121,6 @@ export const HomePage: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5 text-gold" />
           </motion.div>
 
-          {/* Large Serif Title */}
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -148,7 +130,6 @@ export const HomePage: React.FC = () => {
             The Digital <span className="italic font-normal gold-gradient-text">Museum</span>
           </motion.h1>
 
-          {/* Subtitle */}
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -158,7 +139,7 @@ export const HomePage: React.FC = () => {
             Human history. Without borders. Discover the treasures that tell our story.
           </motion.p>
 
-          {/* Live Stats Counters with Animated Count-up Numbers */}
+          {/* Live Stats Counters (Dynamic Exact Verified Counts) */}
           <motion.div 
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
@@ -181,7 +162,7 @@ export const HomePage: React.FC = () => {
               <div className="flex items-center space-x-2 text-gold mb-1">
                 <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-gold" />
                 <span className="font-serif text-2xl sm:text-4xl font-bold text-ivory">
-                  <AnimatedCounter target={totalCountriesCount} suffix="+" />
+                  <AnimatedCounter target={totalCountriesCount} />
                 </span>
               </div>
               <span className="text-[11px] sm:text-xs text-ivory-dim uppercase tracking-wider text-center font-medium">
@@ -193,16 +174,15 @@ export const HomePage: React.FC = () => {
               <div className="flex items-center space-x-2 text-gold mb-1">
                 <Layers className="w-4 h-4 sm:w-5 sm:h-5 text-gold" />
                 <span className="font-serif text-2xl sm:text-4xl font-bold text-gold-warm font-mono">
-                  <AnimatedCounter target={totalArtifactsCount} suffix="+" />
+                  <AnimatedCounter target={totalArtifactsCount} />
                 </span>
               </div>
               <span className="text-[11px] sm:text-xs text-ivory-dim uppercase tracking-wider text-center font-medium">
-                Dated Artifacts
+                Verified Historical Artifacts
               </span>
             </div>
           </motion.div>
 
-          {/* Refined Scroll-Down Indicator */}
           <motion.a
             href="#directory"
             initial={{ opacity: 0 }}
@@ -216,30 +196,28 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. Featured World Treasures Strip (6 Iconic Treasures Linking to /artifact/:id) */}
+      {/* 2. Featured World Treasures Strip */}
       <FeaturedTreasuresStrip />
 
-      {/* 3. Directory Section: Directory Filters & Museum Grid with Darker Backdrop for Contrast */}
+      {/* 3. Directory Section */}
       <section id="directory" className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="absolute inset-0 bg-obsidian-950/45 backdrop-blur-[2px] rounded-3xl -z-10 pointer-events-none" />
 
-        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-xs font-semibold text-gold tracking-[0.2em] uppercase block mb-2">
             Layer 1 — The World Grand Tour
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ivory mb-4">
-            30 World-Famous Historical Museums
+            32 World-Famous Historical Museums
           </h2>
           <p className="text-ivory-dim text-sm sm:text-base leading-relaxed">
-            Select an institution to step inside its dedicated gallery floor, explore 500+ dated masterpieces, and examine historical narratives in high resolution.
+            Select an institution to step inside its dedicated gallery floor, explore cataloged pre-1920 works sourced directly from official museum archives, and examine historical provenance in high resolution.
           </p>
         </div>
 
-        {/* Directory Filters: Search bar, Dropdown, and 1-Click Country Quick-Filter Pills */}
+        {/* Directory Filters */}
         <div className="bg-[#12151C]/90 border border-gold/30 rounded-2xl p-5 sm:p-7 mb-12 shadow-obsidian-card backdrop-blur-xl">
           <div className="flex flex-col md:flex-row gap-4 items-center justify-between mb-5">
-            {/* Search Bar */}
             <div className="relative w-full md:flex-1">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gold/60">
                 <Search className="w-5 h-5" />
@@ -261,7 +239,6 @@ export const HomePage: React.FC = () => {
               )}
             </div>
 
-            {/* Country / Region Dropdown */}
             <div className="relative w-full md:w-72">
               <label htmlFor="country-select" className="sr-only">Country / Region</label>
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gold/60">
@@ -285,13 +262,12 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* 1-Click Country Quick-Filter Pills with Framer Motion layoutId */}
           <div className="pt-2 border-t border-gold/15">
             <span className="text-[11px] font-semibold text-ivory-dim uppercase tracking-wider block mb-2.5">
               Quick Filter By Region:
             </span>
             <div className="flex flex-wrap gap-2">
-              {COUNTRY_PILLS.map((pill) => {
+              {COUNTRIES.map((pill) => {
                 const isSelected = selectedCountry === pill;
                 return (
                   <button
@@ -317,7 +293,6 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Active Filter Indicators */}
           <div className="mt-4 pt-3 border-t border-gold/10 flex flex-wrap items-center justify-between text-xs text-ivory-dim">
             <span>
               Showing <strong className="text-gold font-bold">{filteredMuseums.length}</strong> of {allMuseums.length} museums
@@ -336,7 +311,7 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Museum Grid (30 world-famous museums with staggered 3D/scale entrance reveals) */}
+        {/* Museum Grid */}
         {filteredMuseums.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {filteredMuseums.map((museum, idx) => (

@@ -181,7 +181,6 @@ export const MuseumPage: React.FC = () => {
           <img
             src={museum.bannerImage || museum.coverImage}
             alt={museum.name}
-            referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center filter brightness-105 contrast-110 opacity-60 scale-105 transition-all duration-1000"
           />
           {/* Lighter Gradient Overlay for Clear Architectural Visibility */}
@@ -243,7 +242,7 @@ export const MuseumPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {flagshipItems.map(artifact => (
+            {flagshipItems.slice(0, 8).map(artifact => (
               <ArtifactCard key={artifact.id} artifact={artifact} />
             ))}
           </div>
@@ -256,7 +255,7 @@ export const MuseumPage: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-gold/20 gap-4">
           <div>
             <span className="text-xs font-semibold text-gold tracking-widest uppercase block mb-1">
-              Curated Museum Archive ({artifacts.length}+ Dated Items)
+              Official Museum Archive ({artifacts.length} Verified Items)
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ivory">
               Explore the Permanent Collection

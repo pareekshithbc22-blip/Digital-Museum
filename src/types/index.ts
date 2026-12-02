@@ -29,9 +29,10 @@ export interface Artifact {
   materialsDimensions: string;
   description: string;
   historicalStory: string;
-  imageUrl: string; // Verified image URL
-  thumbnailUrl?: string; // High-speed 600px cached thumbnail
-  wikipediaUrl: string; // Verified Wikipedia URL
+  imageUrl: string; // Verified official museum image URL
+  thumbnailUrl?: string; // Fast official thumbnail URL
+  officialUrl?: string; // Official museum collection record URL
+  wikipediaUrl?: string; // Legacy optional field
   isFlagship?: boolean;
 }
 
@@ -45,6 +46,7 @@ export interface Museum {
   fullDesc: string;
   coverImage: string;
   bannerImage: string;
+  portalUrl?: string;
   totalArtifactsCount?: number;
   featuredTreasuresSummary: string[];
 }

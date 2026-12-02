@@ -2,23 +2,23 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Artifact } from '../types';
 import { getArtifactThumbnail, sanitizeFrontendText } from '../utils/dataLoader';
-import { Calendar, MapPin, ArrowUpRight, Crown } from 'lucide-react';
+import { Calendar, MapPin, ArrowUpRight, Crown, Landmark } from 'lucide-react';
 
 interface ArtifactCardProps {
   artifact: Artifact;
 }
 
 export const ArtifactCard: React.FC<ArtifactCardProps> = ({ artifact }) => {
-  const [imgError, setImgError] = useState(false);
+  const [useOriginal, setUseOriginal] = useState(false);
+  const [imgFailed, setImgFailed] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
   const cleanTitle = sanitizeFrontendText(artifact.title);
   const cleanDate = sanitizeFrontendText(artifact.date);
   const cleanOrigin = sanitizeFrontendText(artifact.origin);
 
-  // Use fast 600px thumbnail on cards for speed
   const thumbUrl = getArtifactThumbnail(artifact);
-  const fallbackImage = 'https://upload.wikimedia.org/wikipedia/commons/8/87/Shiva_Nataraja_Chola_11th_century_Chennai_Museum.jpg';
+  const activeSrc = useOriginal ? artifact.imageUrl : thumbUrl;
 
   return (
     <Link
@@ -33,32 +33,37 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({ artifact }) => {
 
       {/* Image Area with Shimmer Skeleton */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-obsidian-950">
-        {!isLoaded && !imgError && (
+        {!isLoaded && !imgFailed && (
           <div className="absolute inset-0 bg-obsidian-900 animate-pulse flex items-center justify-center">
             <div className="w-6 h-6 rounded-full border border-gold/30 border-t-gold animate-spin" />
           </div>
         )}
 
-        <img
-          src={imgError ? fallbackImage : thumbUrl}
-          alt={cleanTitle}
-          loading="lazy"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          onLoad={() => setIsLoaded(true)}
-          onError={() => {
-            // Fallback to high-res imageUrl if thumbnail URL 404s, else fallbackImage
-            if (!imgError && thumbUrl !== artifact.imageUrl) {
-              setImgError(false);
-            } else {
-              setImgError(true);
-            }
-            setIsLoaded(true);
-          }}
-          className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 filter brightness-95 group-hover:brightness-105 ${
-            isLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
+        {imgFailed ? (
+          <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-obsidian-900 to-obsidian-950 text-gold/50 p-4 text-center">
+            <Landmark className="w-8 h-8 mb-2" />
+            <span className="text-[11px] uppercase tracking-wider line-clamp-2">{cleanTitle}</span>
+          </div>
+        ) : (
+          <img
+            src={activeSrc}
+            alt={cleanTitle}
+            loading="lazy"
+            decoding="async"
+            onLoad={() => setIsLoaded(true)}
+            onError={() => {
+              if (!useOriginal && thumbUrl !== artifact.imageUrl) {
+                setUseOriginal(true);
+              } else {
+                setImgFailed(true);
+                setIsLoaded(true);
+              }
+            }}
+            className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 filter brightness-95 group-hover:brightness-105 ${
+              isLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        )}
 
         {/* Gradient Scrim */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#12151C] via-transparent to-black/30 pointer-events-none" />
@@ -80,31 +85,26 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({ artifact }) => {
       {/* Details Body */}
       <div className="p-4 flex-1 flex flex-col justify-between">
         <div>
-          {/* Era Eyebrow */}
           <span className="text-[11px] font-medium text-gold/80 uppercase tracking-widest block mb-1">
             {artifact.era}
           </span>
 
-          {/* Clean Title */}
           <h4 className="font-serif text-base sm:text-lg font-bold text-ivory group-hover:text-gold-light transition-colors line-clamp-2 mb-3">
             {cleanTitle}
           </h4>
         </div>
 
         <div className="space-y-2 pt-3 border-t border-gold/10">
-          {/* Mandatory Date Badge */}
           <div className="flex items-center space-x-1.5 text-xs text-gold-warm font-semibold">
             <Calendar className="w-3.5 h-3.5 text-gold shrink-0" />
             <span className="truncate">{cleanDate}</span>
           </div>
 
-          {/* Origin */}
           <div className="flex items-center space-x-1.5 text-xs text-ivory-dim">
             <MapPin className="w-3.5 h-3.5 text-ivory-dark shrink-0" />
             <span className="truncate">{cleanOrigin}</span>
           </div>
 
-          {/* Action Link Footer */}
           <div className="pt-2 flex items-center justify-between text-xs text-gold group-hover:text-gold-light font-medium">
             <span>Explore Treasure</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

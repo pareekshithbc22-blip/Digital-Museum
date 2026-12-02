@@ -1,9 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Landmark, Heart, Shield, Sparkles } from 'lucide-react';
-import { MUSEUMS } from '../data/museums';
+import artifactsSummary from '../data/artifactsSummary.json';
 
 export const Footer: React.FC = () => {
+  const totalMuseums = artifactsSummary.totalMuseums || 32;
+  const totalArtifacts = artifactsSummary.totalArtifacts || 0;
+
   return (
     <footer className="border-t border-gold/20 bg-obsidian-950 text-ivory pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -23,12 +26,12 @@ export const Footer: React.FC = () => {
             </div>
 
             <p className="text-ivory-dim text-sm max-w-md leading-relaxed">
-              Human history. Without borders. Preserving the shared artistic, architectural, and intellectual achievements of humankind across 25 world-famous institutions and 5,000+ verified artifacts.
+              Human history. Without borders. Preserving the shared artistic, architectural, and intellectual achievements of humankind across {totalMuseums} world-famous institutions and {totalArtifacts.toLocaleString()} verified official museum artifacts.
             </p>
 
             <div className="flex items-center space-x-2 text-xs text-gold/80 pt-2">
               <Shield className="w-3.5 h-3.5 text-gold" />
-              <span>Public Domain & Open Access Cultural Heritage Project</span>
+              <span>Official Museum Open-Access Cultural Heritage Project</span>
             </div>
           </div>
 
@@ -40,22 +43,17 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs text-ivory-dim">
               <li>
                 <Link to="/museum/louvre-museum" className="hover:text-gold transition-colors">
-                  Louvre Museum (Paris)
+                  Musée du Louvre (Paris)
                 </Link>
               </li>
               <li>
-                <Link to="/museum/tower-of-london" className="hover:text-gold transition-colors">
-                  Tower of London (London)
+                <Link to="/museum/victoria-and-albert-museum" className="hover:text-gold transition-colors">
+                  Victoria & Albert Museum (London)
                 </Link>
               </li>
               <li>
-                <Link to="/museum/national-museum-new-delhi" className="hover:text-gold transition-colors">
-                  National Museum (New Delhi)
-                </Link>
-              </li>
-              <li>
-                <Link to="/museum/grand-egyptian-museum" className="hover:text-gold transition-colors">
-                  Grand Egyptian Museum (Giza)
+                <Link to="/museum/rijksmuseum" className="hover:text-gold transition-colors">
+                  Rijksmuseum (Amsterdam)
                 </Link>
               </li>
               <li>
@@ -64,8 +62,13 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/museum/uffizi-gallery" className="hover:text-gold transition-colors">
-                  Uffizi Gallery (Florence)
+                <Link to="/museum/tokyo-national-museum" className="hover:text-gold transition-colors">
+                  Tokyo National Museum (Tokyo)
+                </Link>
+              </li>
+              <li>
+                <Link to="/museum/kunsthistorisches-museum" className="hover:text-gold transition-colors">
+                  Kunsthistorisches Museum (Vienna)
                 </Link>
               </li>
             </ul>
@@ -79,23 +82,23 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs text-ivory-dim">
               <li className="flex items-center space-x-1.5">
                 <Sparkles className="w-3 h-3 text-gold" />
-                <span>Mandatory Historical Dates</span>
+                <span>Verified Pre-1920 Historical Dates</span>
               </li>
               <li className="flex items-center space-x-1.5">
                 <Sparkles className="w-3 h-3 text-gold" />
-                <span>High-Resolution Photo Archives</span>
+                <span>Direct Official Museum APIs</span>
               </li>
               <li className="flex items-center space-x-1.5">
                 <Sparkles className="w-3 h-3 text-gold" />
-                <span>Wikidata & Wikipedia Integration</span>
+                <span>Exact Unpadded Catalog Counts</span>
               </li>
               <li className="flex items-center space-x-1.5">
                 <Sparkles className="w-3 h-3 text-gold" />
-                <span>Zero Broken Image Fallbacks</span>
+                <span>Zero Stock or Crowd Photos</span>
               </li>
               <li className="flex items-center space-x-1.5">
                 <Sparkles className="w-3 h-3 text-gold" />
-                <span>200+ Dated Items Per Wing</span>
+                <span>High-Resolution Archival IIIF</span>
               </li>
             </ul>
           </div>
