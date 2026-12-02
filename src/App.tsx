@@ -5,6 +5,8 @@ import { Footer } from './components/Footer';
 import { EntranceOverlay } from './components/EntranceOverlay';
 import { ExitModal } from './components/ExitModal';
 import { BackToTopButton } from './components/BackToTopButton';
+import { VoiceNavigator } from './components/VoiceNavigator';
+import { VoiceProvider, useVoiceGuide } from './context/VoiceContext';
 import { HomePage } from './pages/HomePage';
 import { MuseumPage } from './pages/MuseumPage';
 import { ArtifactPage } from './pages/ArtifactPage';
@@ -83,6 +85,12 @@ const AnimatedRoutes: React.FC = () => {
 export const AppContent: React.FC = () => {
   const [showEntrance, setShowEntrance] = useState(true);
   const [isExitOpen, setIsExitOpen] = useState(false);
+  const { registerOpenExit, registerDismissEntrance } = useVoiceGuide();
+
+  useEffect(() => {
+    registerOpenExit(() => setIsExitOpen(true));
+    registerDismissEntrance(() => setShowEntrance(false));
+  }, [registerOpenExit, registerDismissEntrance]);
 
   // Exit-Intent Listener (triggers when mouse leaves viewport near top)
   useEffect(() => {
@@ -100,15 +108,15 @@ export const AppContent: React.FC = () => {
     <div className="min-h-screen bg-obsidian text-ivory flex flex-col font-sans selection:bg-gold/30 selection:text-gold-light relative">
       <ScrollToTop />
 
-      {/* 1. Translucent Atmospheric Museum Background Layer (bg-fixed bg-cover, ~18% opacity) */}
+      {/* 1. Brighter Translucent Atmospheric Museum Background Layer (opacity-30) */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <div 
-          className="absolute inset-0 bg-fixed bg-cover bg-center filter brightness-90 contrast-125 opacity-[0.18]"
-          style={{ backgroundImage: `url('https://upload.wikimedia.org/wikipedia/commons/3/3a/British_Museum_from_NE_2.JPG')` }}
+          className="absolute inset-0 bg-fixed bg-cover bg-center filter brightness-110 contrast-110 opacity-[0.30]"
+          style={{ backgroundImage: `url('https://upload.wikimedia.org/wikipedia/commons/6/66/Louvre_Museum_Wikimedia_Commons.jpg')` }}
         />
-        {/* Soft Dark Vignette and Subtle Warm-Gold Ambient Radial Glow */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B0D10]/85 via-[#0B0D10]/70 to-[#0B0D10]/90" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[700px] bg-gradient-radial from-gold/12 via-gold/3 to-transparent blur-3xl" />
+        {/* Lighter Vignette so Architecture Remains Clearly Visible Around Museum Cards */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B0D10]/55 via-[#0B0D10]/40 to-[#0B0D10]/70" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[700px] bg-gradient-radial from-gold/15 via-gold/5 to-transparent blur-3xl" />
       </div>
 
       {/* Animated Site Entrance Overlay */}
@@ -129,6 +137,9 @@ export const AppContent: React.FC = () => {
         <AnimatedRoutes />
       </main>
 
+      {/* Global Accessible Hands-Free Voice Guide & Navigator */}
+      <VoiceNavigator />
+
       {/* Floating Back-to-Top Gold Button */}
       <BackToTopButton />
 
@@ -143,7 +154,9 @@ export const AppContent: React.FC = () => {
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
-      <AppContent />
+      <VoiceProvider>
+        <AppContent />
+      </VoiceProvider>
     </BrowserRouter>
   );
 };

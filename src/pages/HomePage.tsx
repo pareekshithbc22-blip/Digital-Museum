@@ -6,6 +6,7 @@ import { FeaturedTreasuresStrip } from '../components/FeaturedTreasuresStrip';
 import { Search, Globe, Landmark, Layers, Sparkles, ChevronDown } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import artifactsSummary from '../data/artifactsSummary.json';
+import heroMosaic from '../data/heroMosaic.json';
 
 const AnimatedCounter: React.FC<{ target: number; suffix?: string; duration?: number }> = ({ 
   target, 
@@ -52,13 +53,6 @@ export const HomePage: React.FC = () => {
 
   const allMuseums = useMemo(() => getAllMuseums(), []);
 
-  // Verified Hero backdrop from official Louvre archive (non-Wikimedia)
-  const heroBackdrop = useMemo(() => {
-    return allMuseums.find((m) => m.slug === 'louvre-museum')?.bannerImage ||
-      allMuseums[0]?.bannerImage ||
-      'https://collections.louvre.fr/media/cache/large/0000000021/0000062370/0000868046_OG.JPG';
-  }, [allMuseums]);
-
   const filteredMuseums = useMemo(() => {
     return allMuseums.filter((museum) => {
       const matchesCountry =
@@ -88,24 +82,36 @@ export const HomePage: React.FC = () => {
         className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-gold via-gold-light to-gold origin-left z-50 pointer-events-none shadow-[0_0_10px_rgba(212,175,55,0.7)]" 
       />
 
-      {/* Fixed Atmospheric Background Layer */}
+      {/* Fixed Atmospheric Background Layer (softened so App's brighter architecture shows through) */}
       <div 
-        className="fixed inset-0 z-[-1] pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gold/10 via-[#0B0D10]/95 to-[#0B0D10]" 
+        className="fixed inset-0 z-[-1] pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gold/10 via-[#0B0D10]/35 to-[#0B0D10]/70" 
       />
 
-      {/* 1. Hero Section */}
+      {/* 1. Hero Section: Curated 12-Artifact Mosaic Collage Background */}
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
         <motion.div 
           style={{ y: heroBgY, opacity: heroOpacity }}
           className="absolute inset-0 z-0"
         >
-          <img
-            src={heroBackdrop}
-            alt="The Digital Museum Masterwork Gallery"
-            className="w-full h-full object-cover object-center filter brightness-[0.42] contrast-115 scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-obsidian-950/50 via-obsidian-950/65 to-obsidian" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[550px] bg-gradient-radial from-gold/22 via-gold/6 to-transparent blur-3xl pointer-events-none" />
+          {/* Seamless Framed Multi-Artifact Mosaic Grid (12 Verified Masterworks) */}
+          <div className="w-full h-full grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 grid-rows-4 sm:grid-rows-3 md:grid-rows-2 gap-1.5 p-2 bg-[#0B0D10] scale-105">
+            {heroMosaic.map((tile, idx) => (
+              <div
+                key={tile.id || idx}
+                className="relative w-full h-full overflow-hidden rounded-lg border border-gold/25 bg-obsidian-950"
+              >
+                <img
+                  src={tile.imageUrl}
+                  alt={tile.title}
+                  className="w-full h-full object-cover object-center filter brightness-[0.65] contrast-115 saturate-110 transition-transform duration-1000"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30" />
+              </div>
+            ))}
+          </div>
+          {/* Balanced Vignette so Mosaic Remains Clearly Visible While Title Pops */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0B0D10]/55 via-[#0B0D10]/50 to-[#0B0D10]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[550px] bg-gradient-radial from-[#0B0D10]/75 via-gold/10 to-transparent blur-2xl pointer-events-none" />
         </motion.div>
 
         {/* Hero Content */}
@@ -199,9 +205,9 @@ export const HomePage: React.FC = () => {
       {/* 2. Featured World Treasures Strip */}
       <FeaturedTreasuresStrip />
 
-      {/* 3. Directory Section */}
+      {/* 3. Directory Section (lighter backdrop so architectural museum photo gleams behind cards) */}
       <section id="directory" className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="absolute inset-0 bg-obsidian-950/45 backdrop-blur-[2px] rounded-3xl -z-10 pointer-events-none" />
+        <div className="absolute inset-0 bg-obsidian-950/20 backdrop-blur-[1px] rounded-3xl -z-10 pointer-events-none" />
 
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-xs font-semibold text-gold tracking-[0.2em] uppercase block mb-2">

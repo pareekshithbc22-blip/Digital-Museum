@@ -19,7 +19,7 @@ export const MuseumCard: React.FC<MuseumCardProps> = ({ museum, index = 0 }) => 
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.55, delay: (index % 3) * 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
-      className="group relative rounded-2xl bg-[#12151C]/85 backdrop-blur-md border border-gold/20 hover:border-gold/70 transition-all duration-300 overflow-hidden shadow-obsidian-card hover:shadow-gold-glow hover:-translate-y-1.5 flex flex-col h-full"
+      className="group relative rounded-2xl bg-[#12151C]/80 backdrop-blur-md border border-gold/20 hover:border-gold/70 transition-all duration-300 overflow-hidden shadow-obsidian-card hover:shadow-gold-glow hover:-translate-y-1.5 flex flex-col h-full"
     >
       {/* Delicate Architectural Gold Corner-Frame Borders */}
       <div className="absolute top-0 left-0 w-3.5 h-3.5 border-t-2 border-l-2 border-gold/40 group-hover:border-gold transition-colors z-20 pointer-events-none" />
@@ -46,6 +46,7 @@ export const MuseumCard: React.FC<MuseumCardProps> = ({ museum, index = 0 }) => 
             alt={museum.name}
             loading="lazy"
             decoding="async"
+            referrerPolicy={museum.coverImage.includes('wikimedia.org') ? 'no-referrer' : undefined}
             onLoad={() => setIsLoaded(true)}
             onError={() => {
               setImgFailed(true);

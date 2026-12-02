@@ -1,7 +1,7 @@
 {
   "the-metropolitan-museum-of-art": {
-    "coverImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-42549-001.jpg",
-    "bannerImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-42549-001.jpg",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/3/30/Metropolitan_Museum_of_Art_%28The_Met%29_-_Central_Park%2C_NYC.jpg",
+    "bannerImage": "https://upload.wikimedia.org/wikipedia/commons/3/30/Metropolitan_Museum_of_Art_%28The_Met%29_-_Central_Park%2C_NYC.jpg",
     "featuredTreasuresSummary": [
       "Wheat Field with Cypresses",
       "The Temple of Dendur",
@@ -10,8 +10,8 @@
     ]
   },
   "national-gallery-of-art": {
-    "coverImage": "https://api.nga.gov/iiif/4823046d-8c2c-4ae0-bc6f-c9fcae27ff2b/full/!800,800/0/default.jpg",
-    "bannerImage": "https://api.nga.gov/iiif/4823046d-8c2c-4ae0-bc6f-c9fcae27ff2b/full/!800,800/0/default.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/National_Gallery_of_Art_-_2026_%2855255088792%29.jpg/3840px-National_Gallery_of_Art_-_2026_%2855255088792%29.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/National_Gallery_of_Art_-_2026_%2855255088792%29.jpg/3840px-National_Gallery_of_Art_-_2026_%2855255088792%29.jpg",
     "featuredTreasuresSummary": [
       "Claudia Quinta",
       "The Crucifixion with the Virgin, Saint John, Saint Jerome, and Saint Mary Magdalene [left panel]",
@@ -20,8 +20,8 @@
     ]
   },
   "cleveland-museum-of-art": {
-    "coverImage": "https://openaccess-cdn.clevelandart.org/1915.534/1915.534_web.jpg",
-    "bannerImage": "https://openaccess-cdn.clevelandart.org/1915.534/1915.534_web.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Cleveland_Museum_of_Art.jpg/500px-Cleveland_Museum_of_Art.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Cleveland_Museum_of_Art.jpg/500px-Cleveland_Museum_of_Art.jpg",
     "featuredTreasuresSummary": [
       "Nathaniel Hurd",
       "Portrait of Dora Wheeler",
@@ -30,8 +30,8 @@
     ]
   },
   "j-paul-getty-museum": {
-    "coverImage": "https://media.getty.edu/iiif/image/f74c2a18-9ccf-4a24-bad2-ab7a7ed355c9/full/900,/0/default.jpg",
-    "bannerImage": "https://media.getty.edu/iiif/image/f74c2a18-9ccf-4a24-bad2-ab7a7ed355c9/full/900,/0/default.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Getty_center_architecture_%28Unsplash%29.jpg/1280px-Getty_center_architecture_%28Unsplash%29.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Getty_center_architecture_%28Unsplash%29.jpg/1280px-Getty_center_architecture_%28Unsplash%29.jpg",
     "featuredTreasuresSummary": [
       "Daedalus, or, The Causes and Principles of the Excellence of Greek Sculpture.",
       "African Negro Sculpture. Photographed By Charles Sheeler. With A Preface By Marius de Zayas.",
@@ -40,8 +40,8 @@
     ]
   },
   "minneapolis-institute-of-art": {
-    "coverImage": "https://1.api.artsmia.org/3520.jpg",
-    "bannerImage": "https://1.api.artsmia.org/3520.jpg",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c5/%22The_completed_Institute_of_Arts%2C_as_shown_by_the_model%22_%28depicts_Minneapolis_Institute_of_Arts%29.jpg",
+    "bannerImage": "https://upload.wikimedia.org/wikipedia/commons/c/c5/%22The_completed_Institute_of_Arts%2C_as_shown_by_the_model%22_%28depicts_Minneapolis_Institute_of_Arts%29.jpg",
     "featuredTreasuresSummary": [
       "The Doryphoros (after Polykleitos)",
       "Portrait of Lucia Wijbrants",
@@ -50,8 +50,8 @@
     ]
   },
   "smithsonian-asian-art": {
-    "coverImage": "https://ids.si.edu/ids/deliveryService?id=FS-8004_11",
-    "bannerImage": "https://ids.si.edu/ids/deliveryService?id=FS-8004_11",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Freer_Gallery_of_Art_-_National_Museum_of_Asian_Art_%2853832136335%29.jpg/3840px-Freer_Gallery_of_Art_-_National_Museum_of_Asian_Art_%2853832136335%29.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Freer_Gallery_of_Art_-_National_Museum_of_Asian_Art_%2853832136335%29.jpg/3840px-Freer_Gallery_of_Art_-_National_Museum_of_Asian_Art_%2853832136335%29.jpg",
     "featuredTreasuresSummary": [
       "Head of a bodhisattva",
       "Spoon",
@@ -60,8 +60,8 @@
     ]
   },
   "smithsonian-american-art": {
-    "coverImage": "https://ids.si.edu/ids/deliveryService?id=SAAM-1929.8.175.19_1",
-    "bannerImage": "https://ids.si.edu/ids/deliveryService?id=SAAM-1929.8.175.19_1",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Old_Patent_Office%2C_model_room_-_Washington%2C_D.C..jpg/1280px-Old_Patent_Office%2C_model_room_-_Washington%2C_D.C..jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Old_Patent_Office%2C_model_room_-_Washington%2C_D.C..jpg/1280px-Old_Patent_Office%2C_model_room_-_Washington%2C_D.C..jpg",
     "featuredTreasuresSummary": [
       "Necklace",
       "Hooded Warblers, study for book Concealing Coloration in the Animal Kingdom",
@@ -70,8 +70,8 @@
     ]
   },
   "cooper-hewitt-smithsonian": {
-    "coverImage": "https://ids.si.edu/ids/deliveryService?id=CHSDM-181779_01-000003",
-    "bannerImage": "https://ids.si.edu/ids/deliveryService?id=CHSDM-181779_01-000003",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Cooper-hewitt_90_jeh.JPG/1280px-Cooper-hewitt_90_jeh.JPG",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Cooper-hewitt_90_jeh.JPG/1280px-Cooper-hewitt_90_jeh.JPG",
     "featuredTreasuresSummary": [
       "Sketchbook Page",
       "Handscreen",
@@ -80,8 +80,8 @@
     ]
   },
   "smithsonian-american-history": {
-    "coverImage": "https://ids.si.edu/ids/deliveryService?id=NMAH-2003-25001-000001",
-    "bannerImage": "https://ids.si.edu/ids/deliveryService?id=NMAH-2003-25001-000001",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Aerial_view_of_National_Museum_of_American_History.jpg/3840px-Aerial_view_of_National_Museum_of_American_History.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Aerial_view_of_National_Museum_of_American_History.jpg/3840px-Aerial_view_of_National_Museum_of_American_History.jpg",
     "featuredTreasuresSummary": [
       "Reverie",
       "Designating Flag, 2nd Division, 20th Army Corps",
@@ -90,8 +90,8 @@
     ]
   },
   "victoria-and-albert-museum": {
-    "coverImage": "https://framemark.vam.ac.uk/iiif/image/2010EH9313/full/!800,800/0/default.jpg",
-    "bannerImage": "https://framemark.vam.ac.uk/iiif/image/2010EH9313/full/!800,800/0/default.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Knowledge_by_Alfred_Drury%2C_V%26A_entrance.jpg/1280px-Knowledge_by_Alfred_Drury%2C_V%26A_entrance.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Knowledge_by_Alfred_Drury%2C_V%26A_entrance.jpg/1280px-Knowledge_by_Alfred_Drury%2C_V%26A_entrance.jpg",
     "featuredTreasuresSummary": [
       "Drawing",
       "Leaf for the feast of the Assumption from a Missal",
@@ -100,8 +100,8 @@
     ]
   },
   "national-gallery-london": {
-    "coverImage": "https://www.nationalgallery.org.uk/server.iip?IIIF=/fronts/N-1375-00-000075-XL-PYR.tif/full/!800,800/0/default.jpg",
-    "bannerImage": "https://www.nationalgallery.org.uk/server.iip?IIIF=/fronts/N-1375-00-000075-XL-PYR.tif/full/!800,800/0/default.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Galer%C3%ADa_Nacional%2C_Londres%2C_Inglaterra%2C_2014-08-07%2C_DD_036.JPG/3840px-Galer%C3%ADa_Nacional%2C_Londres%2C_Inglaterra%2C_2014-08-07%2C_DD_036.JPG",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Galer%C3%ADa_Nacional%2C_Londres%2C_Inglaterra%2C_2014-08-07%2C_DD_036.JPG/3840px-Galer%C3%ADa_Nacional%2C_Londres%2C_Inglaterra%2C_2014-08-07%2C_DD_036.JPG",
     "featuredTreasuresSummary": [
       "Christ in the House of Martha and Mary",
       "Cornard Wood, near Sudbury, Suffolk",
@@ -110,8 +110,8 @@
     ]
   },
   "fitzwilliam-museum": {
-    "coverImage": "https://api.fitz.ms/iipsrv/iipsrv.fcgi?FIF=/portfolio/F25982D9_7CB9_CFFF_028E_8BBFC531887C/521/581/P_127_1950_25__mas.ptif&wid=800&cvt=jpeg",
-    "bannerImage": "https://api.fitz.ms/iipsrv/iipsrv.fcgi?FIF=/portfolio/F25982D9_7CB9_CFFF_028E_8BBFC531887C/521/581/P_127_1950_25__mas.ptif&wid=800&cvt=jpeg",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/6/68/FitzwilliamMuseum.jpg",
+    "bannerImage": "https://upload.wikimedia.org/wikipedia/commons/6/68/FitzwilliamMuseum.jpg",
     "featuredTreasuresSummary": [
       "Famine",
       "denarius",
@@ -120,8 +120,8 @@
     ]
   },
   "louvre-museum": {
-    "coverImage": "https://collections.louvre.fr/media/cache/large/0000000021/0000000780/0000580646_OG.JPG",
-    "bannerImage": "https://collections.louvre.fr/media/cache/large/0000000021/0000000780/0000580646_OG.JPG",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Louvre_Museum_Wikimedia_Commons.jpg/3840px-Louvre_Museum_Wikimedia_Commons.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Louvre_Museum_Wikimedia_Commons.jpg/3840px-Louvre_Museum_Wikimedia_Commons.jpg",
     "featuredTreasuresSummary": [
       "figurine",
       "lampe théière",
@@ -130,8 +130,8 @@
     ]
   },
   "rijksmuseum": {
-    "coverImage": "https://iiif.micr.io/mPymb/full/900,/0/default.jpg",
-    "bannerImage": "https://iiif.micr.io/mPymb/full/900,/0/default.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/South_facade_of_the_Rijksmuseum_Amsterdam_%28DSCF0528%29.jpg/3840px-South_facade_of_the_Rijksmuseum_Amsterdam_%28DSCF0528%29.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/South_facade_of_the_Rijksmuseum_Amsterdam_%28DSCF0528%29.jpg/3840px-South_facade_of_the_Rijksmuseum_Amsterdam_%28DSCF0528%29.jpg",
     "featuredTreasuresSummary": [
       "Misty Sea",
       "Cat at Play",
@@ -140,8 +140,8 @@
     ]
   },
   "statens-museum-for-kunst": {
-    "coverImage": "https://iip-thumb.smk.dk/iiif/jp2/qz20sx771_kks5261.tif.jp2/full/!1024,/0/default.jpg",
-    "bannerImage": "https://iip-thumb.smk.dk/iiif/jp2/qz20sx771_kks5261.tif.jp2/full/!1024,/0/default.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Statens_Museum_for_Kunst%2C_K%C3%B8benhavn.jpg/3840px-Statens_Museum_for_Kunst%2C_K%C3%B8benhavn.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Statens_Museum_for_Kunst%2C_K%C3%B8benhavn.jpg/3840px-Statens_Museum_for_Kunst%2C_K%C3%B8benhavn.jpg",
     "featuredTreasuresSummary": [
       "Augustus og den tiburtinske sibylle",
       "Peters og Paulus' martyrium",
@@ -150,8 +150,8 @@
     ]
   },
   "pergamon-museum": {
-    "coverImage": "https://id.smb.museum/digital-asset/4989263",
-    "bannerImage": "https://id.smb.museum/digital-asset/4989263",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/4/46/Pergamonmuseum_Front.jpg",
+    "bannerImage": "https://upload.wikimedia.org/wikipedia/commons/4/46/Pergamonmuseum_Front.jpg",
     "featuredTreasuresSummary": [
       "Gott mit erhobenem Arm",
       "Kleiner Topf mit Tülle und Knickwandung",
@@ -160,8 +160,8 @@
     ]
   },
   "neues-museum-berlin": {
-    "coverImage": "https://id.smb.museum/digital-asset/5635150",
-    "bannerImage": "https://id.smb.museum/digital-asset/5635150",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Berlin_Neues_Museum_001.JPG",
+    "bannerImage": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Berlin_Neues_Museum_001.JPG",
     "featuredTreasuresSummary": [
       "Gemälde \"Generalleutnant Minutoli in der Oase Siwah\" mit Monogramm L. F. (Louis Faur)",
       "Textilpuppe mit Goldschmuck",
@@ -170,8 +170,8 @@
     ]
   },
   "bode-museum-berlin": {
-    "coverImage": "https://smb.museum-digital.de/data/smb/resources/images/201808/200w_05214902520.jpg",
-    "bannerImage": "https://smb.museum-digital.de/data/smb/resources/images/201808/200w_05214902520.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Berlin_Museumsinsel_Fernsehturm.jpg/3840px-Berlin_Museumsinsel_Fernsehturm.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Berlin_Museumsinsel_Fernsehturm.jpg/3840px-Berlin_Museumsinsel_Fernsehturm.jpg",
     "featuredTreasuresSummary": [
       "Anastasis",
       "Heilige Dorothea",
@@ -180,8 +180,8 @@
     ]
   },
   "gemaeldegalerie-berlin": {
-    "coverImage": "https://id.smb.museum/digital-asset/4995827",
-    "bannerImage": "https://id.smb.museum/digital-asset/4995827",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Berlin_Kulturforum_2002a.jpg",
+    "bannerImage": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Berlin_Kulturforum_2002a.jpg",
     "featuredTreasuresSummary": [
       "Die Anbetung der Könige (The worship of the Kings)",
       "Stillleben mit Fruchtkorb (Still life with a fruit basket)",
@@ -190,8 +190,8 @@
     ]
   },
   "muenzkabinett-berlin": {
-    "coverImage": "https://smb.museum-digital.de/data/smb/resources/images/202211/200w_vs_org-6386da34ec0b2.jpg",
-    "bannerImage": "https://smb.museum-digital.de/data/smb/resources/images/202211/200w_vs_org-6386da34ec0b2.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Spree_River%2CBerlin_%283%29.jpg/1280px-Spree_River%2CBerlin_%283%29.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Spree_River%2CBerlin_%283%29.jpg/1280px-Spree_River%2CBerlin_%283%29.jpg",
     "featuredTreasuresSummary": [
       "Pastorini, Pastorino de (?): Maria Cardona",
       "Morin, Georges: Lebensalter",
@@ -200,8 +200,8 @@
     ]
   },
   "museum-fuer-asiatische-kunst": {
-    "coverImage": "https://id.smb.museum/digital-asset/4978076",
-    "bannerImage": "https://id.smb.museum/digital-asset/4978076",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Humboldt_Forum_Foyer-002.jpg/3840px-Humboldt_Forum_Foyer-002.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Humboldt_Forum_Foyer-002.jpg/3840px-Humboldt_Forum_Foyer-002.jpg",
     "featuredTreasuresSummary": [
       "Fußschale mit stufenförmigem Deckel",
       "Krishnas Liebesspiel",
@@ -210,8 +210,8 @@
     ]
   },
   "kunsthistorisches-museum": {
-    "coverImage": "https://www.khm.at/pics/100/GG_7719x.jpg",
-    "bannerImage": "https://www.khm.at/pics/100/GG_7719x.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Kunsthistorisches_Museum_Exterior.JPG/1280px-Kunsthistorisches_Museum_Exterior.JPG",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Kunsthistorisches_Museum_Exterior.JPG/1280px-Kunsthistorisches_Museum_Exterior.JPG",
     "featuredTreasuresSummary": [
       "Bildnis eines jungen Mannes",
       "Drei Brustschließen für die Pluvialen des Messornats",
@@ -220,8 +220,8 @@
     ]
   },
   "national-archaeological-museum-athens": {
-    "coverImage": "https://www.namuseum.gr/wp-content/uploads/2018/10/5853-IMG_1831_grid.jpg",
-    "bannerImage": "https://www.namuseum.gr/wp-content/uploads/2018/10/5853-IMG_1831_grid.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Arch%C3%A4ologisches_Nationalmuseum_Athen.jpg/3840px-Arch%C3%A4ologisches_Nationalmuseum_Athen.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Arch%C3%A4ologisches_Nationalmuseum_Athen.jpg/3840px-Arch%C3%A4ologisches_Nationalmuseum_Athen.jpg",
     "featuredTreasuresSummary": [
       "Clay depas amphikypellon from Troy.",
       "The ''Thinker''",
@@ -230,8 +230,8 @@
     ]
   },
   "tokyo-national-museum": {
-    "coverImage": "https://colbase.nich.go.jp/media/tnm/QA-452/image/slideshow_s/QA-452_L0196685.jpg",
-    "bannerImage": "https://colbase.nich.go.jp/media/tnm/QA-452/image/slideshow_s/QA-452_L0196685.jpg",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Tokyo_National_Museum%2C_Honkan_2010.jpg",
+    "bannerImage": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Tokyo_National_Museum%2C_Honkan_2010.jpg",
     "featuredTreasuresSummary": [
       "歴代大仏師譜",
       "淡縹地平絹幡足残欠",
@@ -240,8 +240,8 @@
     ]
   },
   "kyoto-national-museum": {
-    "coverImage": "https://colbase.nich.go.jp/media/kyohaku/H%E4%B9%9942/image/slideshow_s/37729_difile1-L.jpg",
-    "bannerImage": "https://colbase.nich.go.jp/media/kyohaku/H%E4%B9%9942/image/slideshow_s/37729_difile1-L.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/260214_Kyoto_National_Museum_Kyoto_Japan04bs4.jpg/3840px-260214_Kyoto_National_Museum_Kyoto_Japan04bs4.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/260214_Kyoto_National_Museum_Kyoto_Japan04bs4.jpg/3840px-260214_Kyoto_National_Museum_Kyoto_Japan04bs4.jpg",
     "featuredTreasuresSummary": [
       "蛤形合子",
       "岳陽楼図",
@@ -250,8 +250,8 @@
     ]
   },
   "nara-national-museum": {
-    "coverImage": "https://colbase.nich.go.jp/media/narahaku/759-7/image/slideshow_s/H023880.jpg",
-    "bannerImage": "https://colbase.nich.go.jp/media/narahaku/759-7/image/slideshow_s/H023880.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/140927_Nara_National_Museum_Nara_Japan03bs5.jpg/3840px-140927_Nara_National_Museum_Nara_Japan03bs5.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/140927_Nara_National_Museum_Nara_Japan03bs5.jpg/3840px-140927_Nara_National_Museum_Nara_Japan03bs5.jpg",
     "featuredTreasuresSummary": [
       "金光明最勝王経 巻第七（国分寺経）",
       "錞于",
@@ -260,8 +260,8 @@
     ]
   },
   "kyushu-national-museum": {
-    "coverImage": "https://colbase.nich.go.jp/media/kyuhaku/YG34/image/slideshow_s/114472.LL.jpg",
-    "bannerImage": "https://colbase.nich.go.jp/media/kyuhaku/YG34/image/slideshow_s/114472.LL.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Southern_face_of_the_Kyushu_National_Museum_in_January_2019.jpg/3840px-Southern_face_of_the_Kyushu_National_Museum_in_January_2019.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Southern_face_of_the_Kyushu_National_Museum_in_January_2019.jpg/3840px-Southern_face_of_the_Kyushu_National_Museum_in_January_2019.jpg",
     "featuredTreasuresSummary": [
       "染付富士山図皿",
       "輪口羽釜",
@@ -270,8 +270,8 @@
     ]
   },
   "national-palace-museum": {
-    "coverImage": "https://digitalarchive.npm.gov.tw/opendata/Image/GetImage?imageId=334919&randomCode=15078280",
-    "bannerImage": "https://digitalarchive.npm.gov.tw/opendata/Image/GetImage?imageId=334919&randomCode=15078280",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Chinese_New_Year_decorations_on_National_Palace_Museum_%28Taipei%29_20130221.jpg/1280px-Chinese_New_Year_decorations_on_National_Palace_Museum_%28Taipei%29_20130221.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Chinese_New_Year_decorations_on_National_Palace_Museum_%28Taipei%29_20130221.jpg/1280px-Chinese_New_Year_decorations_on_National_Palace_Museum_%28Taipei%29_20130221.jpg",
     "featuredTreasuresSummary": [
       "「臨池真賞」墨",
       "「寶恩堂藏墨」黑漆盒",
@@ -280,8 +280,8 @@
     ]
   },
   "asian-civilisations-museum": {
-    "coverImage": "https://www.roots.gov.sg/api/media/ccc8985d-fca3-4f02-bf71-fe2e8aec928b/1128916.jpg",
-    "bannerImage": "https://www.roots.gov.sg/api/media/ccc8985d-fca3-4f02-bf71-fe2e8aec928b/1128916.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Empress_Place_Building_2023-03-22.jpg/3840px-Empress_Place_Building_2023-03-22.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Empress_Place_Building_2023-03-22.jpg/3840px-Empress_Place_Building_2023-03-22.jpg",
     "featuredTreasuresSummary": [
       "Lustre tile",
       "Peach-shaped water vessel",
@@ -290,8 +290,8 @@
     ]
   },
   "museum-of-islamic-art-doha": {
-    "coverImage": "https://static.qm.org.qa/media/images/mia-object-AA.39-A.befba92d.fill-510x287.jpg",
-    "bannerImage": "https://static.qm.org.qa/media/images/mia-object-AA.39-A.befba92d.fill-510x287.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c7/Museum_of_Islamic_Art_in_Doha%2C_Qatar_%2832673171432%29.jpg/3840px-Museum_of_Islamic_Art_in_Doha%2C_Qatar_%2832673171432%29.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c7/Museum_of_Islamic_Art_in_Doha%2C_Qatar_%2832673171432%29.jpg/3840px-Museum_of_Islamic_Art_in_Doha%2C_Qatar_%2832673171432%29.jpg",
     "featuredTreasuresSummary": [
       "Cavalry armour",
       "The ‘Goupil’ Mughal Saf",
@@ -300,8 +300,8 @@
     ]
   },
   "te-papa-tongarewa": {
-    "coverImage": "https://media.tepapa.govt.nz/collection/1001443/preview",
-    "bannerImage": "https://media.tepapa.govt.nz/collection/1001443/preview",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/5/56/Museum_of_New_Zealand_Te_Papa_Tongarewa_unsaturated.jpg",
+    "bannerImage": "https://upload.wikimedia.org/wikipedia/commons/5/56/Museum_of_New_Zealand_Te_Papa_Tongarewa_unsaturated.jpg",
     "featuredTreasuresSummary": [
       "Ship's telegraph from SS Ventnor",
       "Te Pahi Medal",
@@ -310,8 +310,8 @@
     ]
   },
   "national-museum-of-australia": {
-    "coverImage": "https://collectionsearch.nma.gov.au/nmacs-image-download/prodderiv3/nma-169014499-004-wm-vs1_o3.jpg",
-    "bannerImage": "https://collectionsearch.nma.gov.au/nmacs-image-download/prodderiv3/nma-169014499-004-wm-vs1_o3.jpg",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Canberra_%28AU%29%2C_National_Museum_of_Australia_--_2019_--_1709.jpg/1280px-Canberra_%28AU%29%2C_National_Museum_of_Australia_--_2019_--_1709.jpg",
+    "bannerImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Canberra_%28AU%29%2C_National_Museum_of_Australia_--_2019_--_1709.jpg/1280px-Canberra_%28AU%29%2C_National_Museum_of_Australia_--_2019_--_1709.jpg",
     "featuredTreasuresSummary": [
       "Gold segmented bracelet with thirteen nuggets",
       "Gold brooch with digger's tools",

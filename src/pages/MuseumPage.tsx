@@ -18,6 +18,7 @@ import {
   Clock
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useVoiceGuide } from '../context/VoiceContext';
 
 const CATEGORIES: ('All' | MuseumCategory)[] = [
   'All',
@@ -121,6 +122,26 @@ export const MuseumPage: React.FC = () => {
     });
   }, [artifacts, selectedCategory, selectedEra, searchQuery]);
 
+  const { registerMuseumState } = useVoiceGuide();
+
+  useEffect(() => {
+    if (museum && !isLoading) {
+      registerMuseumState({
+        museum,
+        artifacts,
+        filteredArtifacts,
+        selectedCategory,
+        setSelectedCategory,
+        resetFilters: () => {
+          setSelectedCategory('All');
+          setSelectedEra('All');
+          setSearchQuery('');
+        }
+      });
+    }
+    return () => registerMuseumState(null);
+  }, [museum, isLoading, artifacts, filteredArtifacts, selectedCategory, registerMuseumState]);
+
   // Pagination calculations
   const totalPages = Math.ceil(filteredArtifacts.length / displayLimit) || 1;
   const paginatedArtifacts = useMemo(() => {
@@ -150,8 +171,8 @@ export const MuseumPage: React.FC = () => {
 
   return (
     <div className="min-h-screen text-ivory pb-24">
-      {/* 1. Top Navigation Bar: ← ALL MUSEUMS Link */}
-      <div className="border-b border-gold/15 bg-obsidian-950/80 backdrop-blur-md sticky top-20 z-30">
+      {/* 1. Top Navigation Bar: ← ALL MUSEUMS Link (scrolls naturally, non-sticky) */}
+      <div className="border-b border-gold/15 bg-obsidian-950/80 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
           <Link
             to="/#directory"
@@ -181,6 +202,7 @@ export const MuseumPage: React.FC = () => {
           <img
             src={museum.bannerImage || museum.coverImage}
             alt={museum.name}
+            referrerPolicy={(museum.bannerImage || museum.coverImage).includes('wikimedia.org') ? 'no-referrer' : undefined}
             className="w-full h-full object-cover object-center filter brightness-105 contrast-110 opacity-60 scale-105 transition-all duration-1000"
           />
           {/* Lighter Gradient Overlay for Clear Architectural Visibility */}

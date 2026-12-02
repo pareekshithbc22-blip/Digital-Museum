@@ -1,7 +1,8 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Landmark, Sparkles, ArrowRight } from 'lucide-react';
+import { Landmark, Sparkles, ArrowRight, Mic } from 'lucide-react';
 import artifactsSummary from '../data/artifactsSummary.json';
+import { useVoiceGuide } from '../context/VoiceContext';
 
 interface EntranceOverlayProps {
   onDismiss: () => void;
@@ -10,6 +11,7 @@ interface EntranceOverlayProps {
 export const EntranceOverlay: React.FC<EntranceOverlayProps> = ({ onDismiss }) => {
   const [isClosing, setIsClosing] = useState(false);
   const [isRendered, setIsRendered] = useState(true);
+  const { enableVoiceGuide } = useVoiceGuide();
 
   const totalMuseumsCount = artifactsSummary.totalMuseums || 32;
   const totalArtifactsCount = artifactsSummary.totalArtifacts || 0;
@@ -199,13 +201,27 @@ export const EntranceOverlay: React.FC<EntranceOverlayProps> = ({ onDismiss }) =
             transition={{ duration: 0.7, delay: 0.4 }}
             className="mt-10 flex flex-col items-center space-y-4"
           >
-            <button
-              onClick={triggerClose}
-              className="group relative inline-flex items-center space-x-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-deep via-gold to-gold-warm text-obsidian-950 font-semibold text-sm tracking-widest uppercase shadow-gold-glow hover:shadow-gold-glow-lg transition-all transform hover:scale-105 active:scale-95 cursor-pointer"
-            >
-              <span>Open Gallery Doors</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <button
+                onClick={triggerClose}
+                className="group relative inline-flex items-center space-x-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-deep via-gold to-gold-warm text-obsidian-950 font-semibold text-sm tracking-widest uppercase shadow-gold-glow hover:shadow-gold-glow-lg transition-all transform hover:scale-105 active:scale-95 cursor-pointer"
+              >
+                <span>Open Gallery Doors</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </button>
+
+              <button
+                onClick={() => {
+                  enableVoiceGuide();
+                  triggerClose();
+                }}
+                aria-label="Enable Hands-Free Voice Guide (Shortcut V)"
+                className="inline-flex items-center space-x-2 px-6 py-3.5 rounded-full bg-obsidian-950/90 hover:bg-gold/15 border border-gold/50 text-gold-light font-semibold text-xs tracking-widest uppercase transition-all cursor-pointer"
+              >
+                <Mic className="w-4 h-4 text-gold" />
+                <span>Enable Voice Guide (V)</span>
+              </button>
+            </div>
 
             <div className="w-40 h-1 bg-obsidian-800 rounded-full overflow-hidden mt-3 border border-gold/20">
               <motion.div
