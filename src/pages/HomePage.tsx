@@ -8,6 +8,43 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import artifactsSummary from '../data/artifactsSummary.json';
 import heroMosaic from '../data/heroMosaic.json';
 
+const BACKUP_MOSAIC_IMAGES = [
+  'https://images.metmuseum.org/CRDImages/ep/web-large/DP-42549-001.jpg',
+  'https://openaccess-cdn.clevelandart.org/1915.534/1915.534_web.jpg',
+  'https://api.nga.gov/iiif/4823046d-8c2c-4ae0-bc6f-c9fcae27ff2b/full/!450,450/0/default.jpg',
+  'https://openaccess-cdn.clevelandart.org/1921.1239/1921.1239_web.jpg',
+];
+
+const HeroMosaicTile: React.FC<{ tile: { id?: string; title: string; imageUrl: string } }> = ({ tile }) => {
+  const candidates = Array.from(new Set([tile.imageUrl, ...BACKUP_MOSAIC_IMAGES].filter(Boolean)));
+  const [srcIdx, setSrcIdx] = useState(0);
+
+  return (
+    <div className="relative w-full h-full overflow-hidden rounded-lg border border-gold/30 bg-obsidian-950">
+      <img
+        src={candidates[Math.min(srcIdx, candidates.length - 1)]}
+        alt={tile.title}
+        referrerPolicy="no-referrer"
+        onError={() => {
+          if (srcIdx < candidates.length - 1) {
+            setSrcIdx((prev) => prev + 1);
+          }
+        }}
+        className="w-full h-full object-cover object-center filter brightness-[0.65] contrast-115 saturate-110 transition-transform duration-1000"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30" />
+    </div>
+  );
+};
+
+const GoldSectionDivider: React.FC = () => (
+  <div className="w-full max-w-6xl mx-auto px-6 py-2 flex items-center justify-center gap-4 opacity-80">
+    <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gold/45 to-gold/25" />
+    <span className="text-gold text-[10px] tracking-[0.35em] uppercase select-none">◆</span>
+    <div className="h-px flex-1 bg-gradient-to-l from-transparent via-gold/45 to-gold/25" />
+  </div>
+);
+
 const AnimatedCounter: React.FC<{ target: number; suffix?: string; duration?: number }> = ({ 
   target, 
   suffix = '', 
@@ -96,17 +133,7 @@ export const HomePage: React.FC = () => {
           {/* Seamless Framed Multi-Artifact Mosaic Grid (12 Verified Masterworks) */}
           <div className="w-full h-full grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 grid-rows-4 sm:grid-rows-3 md:grid-rows-2 gap-1.5 p-2 bg-[#0B0D10] scale-105">
             {heroMosaic.map((tile, idx) => (
-              <div
-                key={tile.id || idx}
-                className="relative w-full h-full overflow-hidden rounded-lg border border-gold/25 bg-obsidian-950"
-              >
-                <img
-                  src={tile.imageUrl}
-                  alt={tile.title}
-                  className="w-full h-full object-cover object-center filter brightness-[0.65] contrast-115 saturate-110 transition-transform duration-1000"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30" />
-              </div>
+              <HeroMosaicTile key={tile.id || idx} tile={tile} />
             ))}
           </div>
           {/* Balanced Vignette so Mosaic Remains Clearly Visible While Title Pops */}
@@ -203,7 +230,9 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 2. Featured World Treasures Strip */}
+      <GoldSectionDivider />
       <FeaturedTreasuresStrip />
+      <GoldSectionDivider />
 
       {/* 3. Directory Section (lighter backdrop so architectural museum photo gleams behind cards) */}
       <section id="directory" className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">

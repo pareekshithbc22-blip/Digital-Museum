@@ -122,6 +122,13 @@ export const MuseumPage: React.FC = () => {
     });
   }, [artifacts, selectedCategory, selectedEra, searchQuery]);
 
+  // Pagination calculations
+  const totalPages = Math.ceil(filteredArtifacts.length / displayLimit) || 1;
+  const paginatedArtifacts = useMemo(() => {
+    const startIndex = (currentPage - 1) * displayLimit;
+    return filteredArtifacts.slice(startIndex, startIndex + displayLimit);
+  }, [filteredArtifacts, currentPage, displayLimit]);
+
   const { registerMuseumState } = useVoiceGuide();
 
   useEffect(() => {
@@ -132,6 +139,9 @@ export const MuseumPage: React.FC = () => {
         filteredArtifacts,
         selectedCategory,
         setSelectedCategory,
+        currentPage,
+        totalPages,
+        setCurrentPage,
         resetFilters: () => {
           setSelectedCategory('All');
           setSelectedEra('All');
@@ -140,14 +150,7 @@ export const MuseumPage: React.FC = () => {
       });
     }
     return () => registerMuseumState(null);
-  }, [museum, isLoading, artifacts, filteredArtifacts, selectedCategory, registerMuseumState]);
-
-  // Pagination calculations
-  const totalPages = Math.ceil(filteredArtifacts.length / displayLimit) || 1;
-  const paginatedArtifacts = useMemo(() => {
-    const startIndex = (currentPage - 1) * displayLimit;
-    return filteredArtifacts.slice(startIndex, startIndex + displayLimit);
-  }, [filteredArtifacts, currentPage, displayLimit]);
+  }, [museum, isLoading, artifacts, filteredArtifacts, selectedCategory, currentPage, totalPages, registerMuseumState]);
 
   // Handle "Load More from Public Archives"
   const handleLoadMore = () => {

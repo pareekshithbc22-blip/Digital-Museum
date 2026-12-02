@@ -1057,8 +1057,8 @@ async function loadVA(b, maxItems) {
     for (const r of recs) {
       if (b.items.length >= maxItems) break;
       if (!r._primaryImageId) continue;
-      const imgUrl = `https://framemark.vam.ac.uk/iiif/image/${r._primaryImageId}/full/!800,800/0/default.jpg`;
-      const thumbUrl = `https://framemark.vam.ac.uk/iiif/image/${r._primaryImageId}/full/!500,500/0/default.jpg`;
+      const imgUrl = `https://framemark.vam.ac.uk/collections/${r._primaryImageId}/full/!800,800/0/default.jpg`;
+      const thumbUrl = `https://framemark.vam.ac.uk/collections/${r._primaryImageId}/full/!500,500/0/default.jpg`;
       const maker = r._primaryMaker?.name ? `${r._primaryMaker.name}` : '';
       b.add({
         title: r._primaryTitle || r.objectType || 'Historical Object',

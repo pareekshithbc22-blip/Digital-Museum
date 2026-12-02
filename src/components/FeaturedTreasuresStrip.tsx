@@ -5,14 +5,45 @@ import { motion } from 'framer-motion';
 import { Artifact } from '../types';
 import { fetchMuseumArtifacts, getArtifactThumbnail, getMuseumBySlug, sanitizeFrontendText } from '../utils/dataLoader';
 
-const SPOTLIGHT_SLUGS = [
-  'louvre-museum',
+export const SPOTLIGHT_SLUGS = [
   'the-metropolitan-museum-of-art',
-  'victoria-and-albert-museum',
+  'national-gallery-of-art',
+  'cleveland-museum-of-art',
   'rijksmuseum',
-  'national-archaeological-museum-athens',
-  'tokyo-national-museum'
+  'national-gallery-london',
+  'minneapolis-institute-of-art'
 ];
+
+const BACKUP_SPOTLIGHT_IMAGES = [
+  'https://images.metmuseum.org/CRDImages/ep/web-large/DP-42549-001.jpg',
+  'https://openaccess-cdn.clevelandart.org/1915.534/1915.534_web.jpg',
+  'https://api.nga.gov/iiif/4823046d-8c2c-4ae0-bc6f-c9fcae27ff2b/full/!450,450/0/default.jpg',
+];
+
+const SpotlightTreasureImage: React.FC<{ item: Artifact; index: number }> = ({ item, index }) => {
+  const thumb = getArtifactThumbnail(item);
+  const candidates = Array.from(
+    new Set([thumb, item.imageUrl, ...BACKUP_SPOTLIGHT_IMAGES].filter(Boolean))
+  );
+  const [srcIndex, setSrcIndex] = useState(0);
+  const currentSrc = candidates[Math.min(srcIndex, candidates.length - 1)] || BACKUP_SPOTLIGHT_IMAGES[index % BACKUP_SPOTLIGHT_IMAGES.length];
+
+  return (
+    <img
+      src={currentSrc}
+      alt={sanitizeFrontendText(item.title)}
+      loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
+      onError={() => {
+        if (srcIndex < candidates.length - 1) {
+          setSrcIndex((prev) => prev + 1);
+        }
+      }}
+      className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-108 filter contrast-105"
+    />
+  );
+};
 
 export const FeaturedTreasuresStrip: React.FC = () => {
   const [treasures, setTreasures] = useState<Artifact[]>([]);
@@ -70,16 +101,14 @@ export const FeaturedTreasuresStrip: React.FC = () => {
               >
                 <Link
                   to={`/artifact/${item.id}`}
-                  className="group relative flex flex-col rounded-xl bg-obsidian-900/90 border border-gold/20 hover:border-gold/70 transition-all duration-300 overflow-hidden shadow-obsidian-card hover:shadow-gold-glow h-full"
+                  className="group relative flex flex-col rounded-xl bg-obsidian-900/90 border border-gold/25 hover:border-gold/80 transition-all duration-300 overflow-hidden shadow-obsidian-card hover:shadow-gold-glow hover:-translate-y-1 h-full"
                 >
+                  {/* Soft spotlight glow + animated gold hairline corners */}
+                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(212,175,55,0.16),transparent_65%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
+                  <div className="pointer-events-none absolute inset-x-6 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20" />
                   <div className="relative aspect-square w-full bg-obsidian-950 overflow-hidden p-2 flex items-center justify-center">
-                    <img
-                      src={getArtifactThumbnail(item)}
-                      alt={sanitizeFrontendText(item.title)}
-                      loading="lazy"
-                      className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-108 filter contrast-105"
-                    />
-                    <div className="absolute top-2 left-2 flex items-center space-x-1 px-2 py-0.5 rounded-full bg-gold/90 text-obsidian-950 text-[9px] font-bold tracking-wider uppercase shadow">
+                    <SpotlightTreasureImage item={item} index={idx} />
+                    <div className="absolute top-2 left-2 flex items-center space-x-1 px-2 py-0.5 rounded-full bg-gold/90 text-obsidian-950 text-[9px] font-bold tracking-wider uppercase shadow z-20">
                       <Crown className="w-2.5 h-2.5" />
                       <span>Icon</span>
                     </div>

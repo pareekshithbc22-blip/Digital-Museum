@@ -1,6 +1,26 @@
 import React from 'react';
 import { Mic, MicOff, Volume2, VolumeX, HelpCircle, RotateCcw } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useVoiceGuide } from '../context/VoiceContext';
+
+const GoldenAudioWave: React.FC<{ dark?: boolean }> = ({ dark = false }) => (
+  <span className="inline-flex items-end gap-[2px] h-3.5 px-0.5" aria-hidden="true">
+    {[0.45, 0.9, 0.6, 1, 0.5].map((peak, i) => (
+      <motion.span
+        key={i}
+        className={`w-[2.5px] rounded-full ${dark ? 'bg-obsidian-950' : 'bg-gold'}`}
+        animate={{ height: ['28%', `${Math.round(peak * 100)}%`, '35%'] }}
+        transition={{
+          duration: 0.55 + i * 0.08,
+          repeat: Infinity,
+          repeatType: 'mirror',
+          ease: 'easeInOut',
+          delay: i * 0.09
+        }}
+      />
+    ))}
+  </span>
+);
 
 export const VoiceNavigator: React.FC = () => {
   const {
@@ -30,11 +50,15 @@ export const VoiceNavigator: React.FC = () => {
           className="px-3.5 py-2.5 rounded-2xl bg-[#0B0D10]/95 border border-gold/40 shadow-gold-glow backdrop-blur-xl text-xs text-ivory space-y-1"
         >
           <div className="flex items-center space-x-2 text-gold font-semibold uppercase tracking-wider text-[10px]">
-            <span
-              className={`w-2 h-2 rounded-full ${
-                isListening ? 'bg-emerald-400 animate-ping' : 'bg-gold'
-              }`}
-            />
+            {isSpeaking ? (
+              <GoldenAudioWave />
+            ) : (
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  isListening ? 'bg-emerald-400 animate-ping' : 'bg-gold'
+                }`}
+              />
+            )}
             <span>
               {isSpeaking
                 ? 'Narrating Museum Guide...'
@@ -66,8 +90,8 @@ export const VoiceNavigator: React.FC = () => {
         >
           {isVoiceActive ? (
             <>
-              <Mic className="w-3.5 h-3.5 animate-pulse" />
-              <span>Voice Guide On (V)</span>
+              {isSpeaking ? <GoldenAudioWave dark /> : <Mic className="w-3.5 h-3.5 animate-pulse" />}
+              <span>{isSpeaking ? 'Curator Speaking' : 'Voice Guide On (V)'}</span>
             </>
           ) : (
             <>

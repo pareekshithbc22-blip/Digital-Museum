@@ -25,6 +25,10 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({ artifact }) => {
       to={`/artifact/${artifact.id}`}
       className="group relative flex flex-col rounded-xl bg-[#12151C]/85 backdrop-blur-md border border-gold/20 hover:border-gold/70 transition-all duration-300 overflow-hidden shadow-obsidian-card hover:shadow-gold-glow hover:-translate-y-1.5"
     >
+      {/* Soft Spotlight Radial Glow + Animated Top Gold Hairline */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(212,175,55,0.14),transparent_60%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
+      <div className="pointer-events-none absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20" />
+
       {/* Delicate Architectural Gold Corner-Frame Borders */}
       <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-gold/40 group-hover:border-gold transition-colors z-20 pointer-events-none" />
       <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-gold/40 group-hover:border-gold transition-colors z-20 pointer-events-none" />
