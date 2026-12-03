@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-03T12:44:00.154Z",
+  "generatedAt": "2026-12-03T13:09:50.479Z",
   "totalMuseums": 32,
-  "totalArtifacts": 7512,
+  "totalArtifacts": 7553,
   "museums": [
     {
       "slug": "the-metropolitan-museum-of-art",
@@ -261,8 +261,8 @@
       "country": "Singapore",
       "city": "Singapore",
       "estYear": 1997,
-      "count": 44,
-      "artifactCount": 44
+      "count": 85,
+      "artifactCount": 85
     },
     {
       "slug": "museum-of-islamic-art-doha",

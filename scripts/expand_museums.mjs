@@ -16,7 +16,7 @@ const OUTPUT_DIR = path.join(ROOT_DIR, 'public', 'data', 'museums');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 DigitalMuseumCurator/3.2';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const GETTY_CENTER_BUILDING_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/d/d9/Getty2.jpg';
+const GETTY_CENTER_BUILDING_PHOTO = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Entrance_To_The_Getty_%28179410299%29.jpeg/1280px-Entrance_To_The_Getty_%28179410299%29.jpeg';
 
 const REJECT_WORDS = [
   'building', 'architecture', 'exterior', 'interior', 'staircase', 'courtyard',

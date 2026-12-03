@@ -19,7 +19,6 @@ import {
   Landmark
 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { useVoiceGuide } from '../context/VoiceContext';
 
 export const ArtifactPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -27,17 +26,9 @@ export const ArtifactPage: React.FC = () => {
   const [museum, setMuseum] = useState<Museum | null>(null);
   const [relatedArtifacts, setRelatedArtifacts] = useState<Artifact[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const { registerArtifactState } = useVoiceGuide();
 
   const [zoomLevel, setZoomLevel] = useState(1);
   const [imgFailed, setImgFailed] = useState(false);
-
-  useEffect(() => {
-    if (artifact && museum) {
-      registerArtifactState({ artifact, museum });
-    }
-    return () => registerArtifactState(null);
-  }, [artifact, museum, registerArtifactState]);
 
   useEffect(() => {
     if (!id) return;

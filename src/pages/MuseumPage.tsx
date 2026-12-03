@@ -18,7 +18,6 @@ import {
   Clock
 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { useVoiceGuide } from '../context/VoiceContext';
 
 const CATEGORIES: ('All' | MuseumCategory)[] = [
   'All',
@@ -133,29 +132,6 @@ export const MuseumPage: React.FC = () => {
     const startIndex = (currentPage - 1) * displayLimit;
     return filteredArtifacts.slice(startIndex, startIndex + displayLimit);
   }, [filteredArtifacts, currentPage, displayLimit]);
-
-  const { registerMuseumState } = useVoiceGuide();
-
-  useEffect(() => {
-    if (museum && !isLoading) {
-      registerMuseumState({
-        museum,
-        artifacts,
-        filteredArtifacts,
-        selectedCategory,
-        setSelectedCategory,
-        currentPage,
-        totalPages,
-        setCurrentPage,
-        resetFilters: () => {
-          setSelectedCategory('All');
-          setSelectedEra('All');
-          setSearchQuery('');
-        }
-      });
-    }
-    return () => registerMuseumState(null);
-  }, [museum, isLoading, artifacts, filteredArtifacts, selectedCategory, currentPage, totalPages, registerMuseumState]);
 
   // Handle "Load More from Public Archives"
   const handleLoadMore = () => {
