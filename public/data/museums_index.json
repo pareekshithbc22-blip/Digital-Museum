@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-02T15:40:39.714Z",
+  "generatedAt": "2026-12-03T12:44:00.154Z",
   "totalMuseums": 32,
-  "totalArtifacts": 4585,
+  "totalArtifacts": 7512,
   "museums": [
     {
       "slug": "the-metropolitan-museum-of-art",
@@ -36,8 +36,8 @@
       "country": "United States",
       "city": "Los Angeles",
       "estYear": 1954,
-      "count": 150,
-      "artifactCount": 150
+      "count": 380,
+      "artifactCount": 380
     },
     {
       "slug": "minneapolis-institute-of-art",
@@ -54,8 +54,8 @@
       "country": "United States",
       "city": "Washington, D.C.",
       "estYear": 1923,
-      "count": 87,
-      "artifactCount": 87
+      "count": 420,
+      "artifactCount": 420
     },
     {
       "slug": "smithsonian-american-art",
@@ -81,8 +81,8 @@
       "country": "United States",
       "city": "Washington, D.C.",
       "estYear": 1964,
-      "count": 38,
-      "artifactCount": 38
+      "count": 380,
+      "artifactCount": 380
     },
     {
       "slug": "victoria-and-albert-museum",
@@ -99,8 +99,8 @@
       "country": "United Kingdom",
       "city": "London",
       "estYear": 1824,
-      "count": 63,
-      "artifactCount": 63
+      "count": 283,
+      "artifactCount": 283
     },
     {
       "slug": "fitzwilliam-museum",
@@ -144,8 +144,8 @@
       "country": "Germany",
       "city": "Berlin",
       "estYear": 1910,
-      "count": 16,
-      "artifactCount": 16
+      "count": 240,
+      "artifactCount": 240
     },
     {
       "slug": "neues-museum-berlin",
@@ -153,8 +153,8 @@
       "country": "Germany",
       "city": "Berlin",
       "estYear": 1855,
-      "count": 13,
-      "artifactCount": 13
+      "count": 220,
+      "artifactCount": 220
     },
     {
       "slug": "bode-museum-berlin",
@@ -162,8 +162,8 @@
       "country": "Germany",
       "city": "Berlin",
       "estYear": 1904,
-      "count": 23,
-      "artifactCount": 23
+      "count": 200,
+      "artifactCount": 200
     },
     {
       "slug": "gemaeldegalerie-berlin",
@@ -171,8 +171,8 @@
       "country": "Germany",
       "city": "Berlin",
       "estYear": 1830,
-      "count": 22,
-      "artifactCount": 22
+      "count": 72,
+      "artifactCount": 72
     },
     {
       "slug": "muenzkabinett-berlin",
@@ -180,8 +180,8 @@
       "country": "Germany",
       "city": "Berlin",
       "estYear": 1868,
-      "count": 23,
-      "artifactCount": 23
+      "count": 240,
+      "artifactCount": 240
     },
     {
       "slug": "museum-fuer-asiatische-kunst",
@@ -189,8 +189,8 @@
       "country": "Germany",
       "city": "Berlin",
       "estYear": 1906,
-      "count": 13,
-      "artifactCount": 13
+      "count": 200,
+      "artifactCount": 200
     },
     {
       "slug": "kunsthistorisches-museum",
@@ -198,8 +198,8 @@
       "country": "Austria",
       "city": "Vienna",
       "estYear": 1891,
-      "count": 41,
-      "artifactCount": 41
+      "count": 171,
+      "artifactCount": 171
     },
     {
       "slug": "national-archaeological-museum-athens",
@@ -252,8 +252,8 @@
       "country": "Taiwan",
       "city": "Taipei",
       "estYear": 1925,
-      "count": 12,
-      "artifactCount": 12
+      "count": 350,
+      "artifactCount": 350
     },
     {
       "slug": "asian-civilisations-museum",
@@ -261,8 +261,8 @@
       "country": "Singapore",
       "city": "Singapore",
       "estYear": 1997,
-      "count": 11,
-      "artifactCount": 11
+      "count": 44,
+      "artifactCount": 44
     },
     {
       "slug": "museum-of-islamic-art-doha",
@@ -270,8 +270,8 @@
       "country": "Qatar",
       "city": "Doha",
       "estYear": 2008,
-      "count": 14,
-      "artifactCount": 14
+      "count": 23,
+      "artifactCount": 23
     },
     {
       "slug": "te-papa-tongarewa",
@@ -288,8 +288,8 @@
       "country": "Australia",
       "city": "Canberra",
       "estYear": 1980,
-      "count": 81,
-      "artifactCount": 81
+      "count": 311,
+      "artifactCount": 311
     }
   ]
 }

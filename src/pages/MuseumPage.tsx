@@ -71,6 +71,11 @@ export const MuseumPage: React.FC = () => {
     if (!slug) return;
     const currentMuseum = getMuseumBySlug(slug);
     setMuseum(currentMuseum);
+    setSelectedCategory('All');
+    setSelectedEra('All');
+    setSearchQuery('');
+    setCurrentPage(1);
+    setDisplayLimit(ITEMS_PER_PAGE);
 
     // Scroll to top on navigation
     window.scrollTo({ top: 0, behavior: 'smooth' });
